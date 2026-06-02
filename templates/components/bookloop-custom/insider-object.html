@@ -1,0 +1,88 @@
+<script>
+  window.insider_object = {
+      "page": {
+          "type": "{{page_type}}" // Example: "product", "cart", "category", etc.
+      },
+      {{#if product}} //{{{json product}}},
+      "product": {
+          "id": "{{product.sku}}",
+          "name": "{{product.title}}",
+          "taxonomy": [
+              {{#each breadcrumbs}}
+              {{#unless @first}}
+                  "{{name}}"{{#unless @last}},{{/unless}}
+              {{/unless}}
+              {{/each}}
+          ],
+          "currency": "AUD",
+          "unit_price": {{#if product.price.rrp_with_tax}}{{product.price.rrp_with_tax.value}}{{else}}null{{/if}},
+          "unit_sale_price": {{product.price.with_tax.value}},
+          "url": "{{product.url}}",
+          "product_image_url": "{{getImage product.main_image 'zoom_size' (cdn theme_settings.default_image_product)}}",
+          /*"custom": {
+              "not_ebook_nor_preorder": "true",
+              "product_type": "Paperback",
+              "stock_status": "in stock",
+              "isbn": "9781638932468",
+              "publisher": "Zando Publishers",
+              "age": ""
+          }*/
+      },
+      {{/if}} // Product details as JSON string
+      {{#if customer}}
+        "user": {
+            "gdpr_optin": true,
+            "id": {{customer.id}},
+            "email": "{{customer.email}}",
+            "name": "{{customer.name}}",
+            "surname": null,
+            "uuid": "{{customer.id}}",
+            "custom": {
+                "isLoggedIn": true,
+                "user_id": {{customer.id}}
+            }
+        }
+      {{/if}}
+  };
+  if(window.insider_object.page){
+    if(window.insider_object.page.type === "checkout"){
+        window.insider_object.user = {
+            "gdpr_optin": true,
+            "custom": {
+                "isLoggedIn": false
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkoutApp = document.querySelector('#checkout-app');
+            let hasLogged = false; // Flag to ensure logging happens only once
+
+            if (checkoutApp) {
+                // Observe changes inside the #checkout-app container
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.type === 'childList') {
+                        // Check if the checkout div has been added
+                        const checkoutDiv = checkoutApp.querySelector('.customerView .customerView-body');
+                        if (checkoutDiv && !hasLogged) {
+                            hasLogged = true; // Set flag to true
+                            populateEmail(checkoutDiv.textContent)
+                            observer.disconnect(); // Stop observing once the div is found                            
+                        }
+                        }
+                    });
+                });
+
+                observer.observe(checkoutApp, { childList: true, subtree: true });
+            }
+        });
+    }
+  }
+  function populateEmail(email) {
+    window.insider_object.user.email = email
+    if(Insider){
+        Insider.eventManager.dispatch('init-manager:re-initialize');
+    }
+  }
+  
+</script>

@@ -1,0 +1,17 @@
+<div class="custom-quick-search">
+   <form onsubmit="return false" data-url="{{urls.search}}" data-quick-search-form>
+        <fieldset class="form-fieldset">
+            <div class="form-field">
+                <input 
+                 id="customQuickSearch"
+                 type="text" 
+                 class="form-input"
+                 placeholder="SEARCH BY TITLE, AUTHOR OR ISBN"  
+                 name="{{name}}" 
+                 id="{{name}}"
+                 />
+                <button type="submit" class="button" aria-label="{{lang "search.quick_search.input_label"}}">Search <svg class="icon"><use xlink:href="#icon-search"></use></svg></button>
+            </div>
+        </fieldset>
+    </form>
+</div>

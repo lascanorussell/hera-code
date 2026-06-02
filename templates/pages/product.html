@@ -1,0 +1,190 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+gql: "query productById($productId: Int!) {
+    site {
+        product(entityId: $productId) {
+            metafields(namespace: \"Development\") {
+                edges {
+                    node {
+                        key
+                        value
+                    }
+                }
+            }
+        }
+    }
+}
+"
+products:
+    new:
+        limit: 25
+---
+{{inject 'productId' product.id}}
+
+{{#partial "page"}}
+    <div class="halo-productView-top">
+        <div class="container">
+            <div class="breadcrumbs-product">
+                {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}} 
+            </div>
+
+            {{> components/products/product-view}}
+
+            {{{region name="product_below_content"}}}
+
+            {{> components/halothemes/product/halo-bundle-products}}
+
+            <div class="container productView-tab productView-tab-2 halo-description">
+                {{> components/products/description-tabs-2}}
+            </div>
+        </div>
+    </div>
+    
+    <div class="halo-productView-bottom">
+        {{#if theme_settings.productpage_product_block-1 '==' 'Related'}}
+            {{> components/products/related
+                products=product.related_products
+                productsnew=products.new
+                title=theme_settings.productpage_product_block-1-title
+                block_id="halo-product-block-1"
+                block_limit=product.related_products.length
+                block_column=theme_settings.productpage_product_block_col
+            }}
+        {{else if theme_settings.productpage_product_block-1 '==' 'Customers'}}
+            {{> components/products/similar-by-view
+                products=product.similar_by_views
+                productsnew=products.new
+                title=theme_settings.productpage_product_block-1-title
+                block_id="halo-product-block-1"
+                block_limit=product.similar_by_views.length
+                block_column=theme_settings.productpage_product_block_col
+            }}
+        {{/if}}
+
+        {{#if theme_settings.productpage_product_block-2 '==' 'Related'}}
+            {{> components/products/related
+                products=product.related_products
+                productsnew=products.new
+                title=theme_settings.productpage_product_block-2-title
+                block_id="halo-product-block-2"
+                block_limit=product.related_products.length
+                block_column=theme_settings.productpage_product_block_col
+            }}
+        {{else if theme_settings.productpage_product_block-2 '==' 'Customers'}}
+            {{> components/products/similar-by-view
+                products=product.similar_by_views
+                productsnew=products.new
+                title=theme_settings.productpage_product_block-2-title
+                block_id="halo-product-block-2"
+                block_limit=product.related_products.length
+                block_column=theme_settings.productpage_product_block_col
+            }}
+        {{/if}}
+        
+        <!-- {{> components/products/custom-carousel group="main"}} -->
+        <!-- {{> components/products/custom-carousel group="sub"}} -->
+        <!-- {{> components/products/custom-carousel group="author"}} -->
+         <!-- parent category -->
+        {{> components/products/custom-carousel group="main"}}
+        
+        <!-- sub category of the parent
+        {{> components/products/custom-carousel group="sub"}} -->
+       
+    </div>
+
+    {{{region name="product_banner--global"}}}
+    {{{region name="product_banner"}}}
+    {{{region name="category_below_content"}}}
+    <div>
+    {{#contains (JSONstringify product.category) 'Fiction' }}
+     <h2 style="margin: 5px 20px;">Buy Books Online at BookLoop</h2>
+    <p style="margin: 5px 20px;">Discover your next great read at <strong>BookLoop</strong>, Australiand online bookstore offering a vast selection of titles across various genres and interests. Whether you're curious about <a href="https://www.bookloop.com.au/trending-books/">what's trending</a> or searching for <a href="https://www.bookloop.com.au/graphic-novels/"><strong>graphic novels</strong></a> that captivate, thrilling <a href="https://www.bookloop.com.au/fiction/crime-mystery/"><strong>crime and mystery fiction</strong></a>, or exhilarating <a href="https://www.bookloop.com.au/fiction/action-and-adventure/"><strong>action and adventure stories</strong></a>, our curated collections have something for every reader. Delve into imaginative <a href="https://www.bookloop.com.au/fiction/fantasy/"><strong>fantasy worlds</strong></a> or explore the realms of <a href="https://www.bookloop.com.au/fiction/science-fiction/"><strong>science fiction</strong></a> that challenge the boundaries of reality. Fans of contemporary narratives will find compelling stories in our <a href="https://www.bookloop.com.au/fiction/contemporary-fiction/"><strong>contemporary fiction</strong></a> section. Embark on epic journeys with our <a href="https://www.bookloop.com.au/fiction/fantasy/"><strong>fantasy</strong></a> and <a href="https://www.bookloop.com.au/fiction/science-fiction/"><strong>science fiction</strong></a> titles, </p>
+        
+        <h3 style="margin: 5px 20px;">Shop Trending Books and New Releases</h3>
+        <p style="margin: 5px 20px;">Explore our <a href="https://www.bookloop.com.au/new-releases/"><strong>new releases</strong></a> for the most recent additions in romance books, fantasy books, graphic novels, crime and mystery books, science fiction books as well as biographies, cookbooks, self help books, tarot cards, fortunetelling and much more. With titles covering current trends, booktok and bookstagram recommendations, and emerging authors, <strong>BookLoop</strong> remains your go-to local australian bookstore for buying books online across all book genres.</p>
+    
+        <h2 style="margin: 5px 20px;">Shop Best Books By Collection</h2>
+        <p style="margin: 5px 20px;">Stay updated with the literary world by browsing our <a href="https://www.bookloop.com.au/trending-books/"><strong>trending books</strong></a>, featuring the latest bestsellers and critically acclaimed works. Explore titles from popular brands like <a href="https://www.bookloop.com.au/minecraft/"><strong>Minecraft</strong></a>, <a href="https://www.bookloop.com.au/pokemon/"><strong>Pokemon</strong></a>, <a href="https://www.bookloop.com.au/star-wars/"><strong>Star Wars</strong></a>, <a href="https://www.bookloop.com.au/bluey/"><strong>Bluey</strong></a>, <a href="https://www.bookloop.com.au/lonely-planet/"><strong>Lonely Planet</strong></a>, <a href="https://www.bookloop.com.au/abia-award-winners/"><strong>ABIA award winners</strong></a>, <a href="https://www.bookloop.com.au/peppa-pig/"><strong>Peppa Pig</strong></a>, and our specialised collection of <a href="https://www.bookloop.com.au/adhd-books/"><strong>ADHD books</strong></a>. At BookLoop, we are committed to providing a diverse and enriching reading experience for all.</p>
+    {{/contains}}
+    
+    {{#contains (JSONstringify product.category) 'Non-Fiction' }}
+    <h3 style="margin: 5px 20px;">Car Books, Healthy Diet Books, Colouring Books, Gardening Books, Biographies.. Explore Our Huge Collection</h3>
+      <p style="margin: 5px 20px;">Transportation aficionados can immerse themselves in our extensive <a href="https://www.bookloop.com.au/non-fiction/transport-cars-boats-roads-and-motor-vehicles/"><strong>transportation books</strong></a>, including detailed works on <a href="https://www.bookloop.com.au/non-fiction/transport-cars-boats-roads-and-motor-vehicles/road-and-motor-vehicles/"><strong>road and motor vehicles</strong></a>. Gain inspiration from real-life tales in our <a href="https://www.bookloop.com.au/non-fiction/biography-and-literature/biographies/"><strong>biographies and true stories</strong></a> collection. Health-conscious readers can explore our <a href="https://www.bookloop.com.au/non-fiction/cooking-food-and-drink/health-and-wholefood-cooking/specific-diets-and-conditions/"><strong>health and wholefood cooking books</strong></a>, focusing on specific diets and conditions. </p>
+    
+      <h2 style="margin: 5px 20px;">School Books, Teacher Resources, and Academic Textbooks</h2>
+    
+      <h3 style="margin: 5px 20px;">Textbooks for Primary, Secondary, and Higher Education</h3>
+      <p style="margin: 5px 20px;"><strong>BookLoop</strong> proudly supports the educational needs of students and schools across Australia. Our <a href="https://www.bookloop.com.au/textbooks/"><strong>textbook collection</strong></a> includes school books and teacher resources for every phase from <a href="https://www.bookloop.com.au/textbooks/primary-school-books/"><strong>primary school books</strong></a>, <a href="https://www.bookloop.com.au/textbooks/secondary-school-books/"><strong>secondary school books</strong></a>, and essential titles for <strong>TAFE courses</strong>, vocational training, and <strong>university study</strong>. Each book is selected to align with curriculum outcomes and classroom needs, making it easy for schools and teachers to plan ahead.</p>
+    {{/contains}}
+    
+    {{#contains (JSONstringify product.category) 'Kids, Teens & YA' }}
+        <h2 style="margin: 5px 20px;">Buy Kids Books Online at BookLoop</h2>
+
+        <h3 style="margin: 5px 20px;">Early Learning Books for Centres, Teachers and Families</h3>
+        <p style="margin: 5px 20px;">
+        Explore BookLoop’s trusted collection of <a href="https://www.bookloop.com.au/kids-teens-and-ya/educational-material/"><strong>educational books for kids</strong></a> designed to nurture curiosity and early development. Perfect for <strong>early learning centres</strong>, childcare educators, and parents, our range covers literacy, numeracy, science, and emotional learning. 
+        Discover engaging <a href="https://www.bookloop.com.au/kids-teens-and-ya/picture-books-activity-books-early-learning-concepts/picture-books/"><strong>picture books</strong></a> and creative <a href="https://www.bookloop.com.au/kids-teens-and-ya/picture-books-activity-books-early-learning-concepts/childrens-interactive-and-activity-books-and-kits/"><strong>interactive activity books and kits</strong></a> that make learning fun and meaningful for young readers. 
+        Families and educators trust BookLoop for quality resources that inspire imagination and confidence from the earliest years.
+        </p>
+        
+        <h3 style="margin: 5px 20px;">Health, Wellbeing and Social Development Books for Kids</h3>
+        <p style="margin: 5px 20px;">
+        Help children explore emotional awareness, body confidence, and resilience with our hand-picked range of <a href="https://www.bookloop.com.au/kids-teens-and-ya/personal-and-social-topics/physical-and-mental-health-conditions/"><strong>kids mental health books</strong></a> and <a href="https://www.bookloop.com.au/kids-teens-and-ya/personal-and-social-topics/body-and-health/"><strong>body and health books for children</strong></a>. These titles encourage positive discussions about feelings, wellbeing, and growing up, supporting both classroom learning and family reading time.
+        </p>
+        
+        <h3 style="margin: 5px 20px;">Nature, Adventure and Creativity for Young Readers</h3>
+        <p style="margin: 5px 20px;">
+        Encourage curiosity and adventure with <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-and-teens-general-interest/nature-animals-the-natural-world/"><strong>nature and animal books for kids</strong></a>, or spark imagination through our <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-fiction/kids-fantasy-books/"><strong>kids fantasy books</strong></a>, <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-fiction/kids-action-and-adventure-stories/"><strong>action and adventure stories</strong></a>, and <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-fiction/kids-superhero-stories/"><strong>superhero stories</strong></a>. 
+        For readers who love classic tales and heartfelt stories, explore our <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-fiction/kids-traditional-stories-fairytales/"><strong>fairy tales and traditional stories</strong></a>, <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-fiction/kids-short-stories/"><strong>short stories for kids</strong></a>, and <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-fiction/kids-family-and-home-stories/"><strong>family and home stories</strong></a> that teach kindness and connection. 
+        Add fun and learning with our <a href="https://www.bookloop.com.au/kids-teens-and-ya/kids-non-fiction/hobbies-quizzes-toys-and-games/"><strong>kids hobbies, quizzes and games books</strong></a> — perfect for curious minds and creative play.
+        </p>
+        
+        <h3 style="margin: 5px 20px;">School Bulk Orders and Educational Resources</h3>
+        <p style="margin: 5px 20px;">
+        BookLoop makes <strong>bulk school book orders</strong> simple and affordable for schools, libraries, and learning centres. Our range of <a href="https://www.bookloop.com.au/textbooks/"><strong>school books and educational resources</strong></a> supports all stages of the <strong>Australian Curriculum</strong>, from <a href="https://www.bookloop.com.au/textbooks/primary-school-books/"><strong>primary school books</strong></a> to <a href="https://www.bookloop.com.au/textbooks/secondary-school-books/"><strong>secondary school books</strong></a>. We also supply <a href="https://www.bookloop.com.au/non-fiction/education/early-childhood-care-and-education/"><strong>early childhood education books</strong></a> for teachers and educators seeking curriculum-aligned materials. 
+        With competitive pricing, reliable delivery, and expert service, BookLoop is your trusted Australian bookstore for all <strong>kids educational books</strong>.
+        </p>
+
+    {{/contains}}
+    {{#contains (JSONstringify product.category) 'Education' }}
+        <h2 style="margin: 5px 20px;">Buy Educational Books and Textbooks Online at BookLoop</h2>
+
+        <h3 style="margin: 5px 20px;">Shop School Textbooks for Primary, Secondary, and Higher Education</h3>
+        <p style="margin: 5px 20px;">
+        At <strong>BookLoop</strong>, we make it easy to <strong>buy school textbooks online in Australia</strong> for every stage of learning. Our extensive 
+        <a href="https://www.bookloop.com.au/textbooks/"><strong>textbook collection</strong></a> includes curriculum-aligned <a href="https://www.bookloop.com.au/textbooks/primary-school-books/"><strong>primary school books</strong></a>, 
+        <a href="https://www.bookloop.com.au/textbooks/secondary-school-books/"><strong>secondary school books</strong></a>, and resources for <strong>TAFE courses</strong>, <strong>vocational training</strong>, and <strong>university studies</strong>. 
+        Each title is selected for accuracy, quality, and alignment with the <strong>Australian Curriculum</strong>, supporting teachers, students, and schools across the country. Whether you’re preparing for exams, classroom learning, or distance education, BookLoop’s range of <strong>educational books</strong> ensures your students have the right materials to succeed.
+        </p>
+        
+        <h3 style="margin: 5px 20px;">Teacher Resources, Classroom Tools and Professional Learning</h3>
+        <p style="margin: 5px 20px;">
+        Empower your teaching with <a href="https://www.bookloop.com.au/school-textbooks-and-teacher-resources/"><strong>teacher resources and classroom support materials</strong></a> from BookLoop. 
+        Our collection includes <strong>lesson planning guides</strong>, <strong>literacy and numeracy workbooks</strong>, <strong>STEM education resources</strong>, and <strong>assessment tools</strong> that help educators deliver engaging, effective learning experiences. 
+        We also stock a wide selection of <a href="https://www.bookloop.com.au/non-fiction/education/schools-and-pre-schools/"><strong>preschool and early years education books</strong></a> tailored to early childhood development, classroom management, and student wellbeing. 
+        Teachers can access everything from <strong>professional development books</strong> to <strong>interactive classroom activities</strong> — all carefully curated to enhance teaching outcomes and student success.
+        </p>
+        
+        <h3 style="margin: 5px 20px;">Educational Books and Learning Resources for Every Subject</h3>
+        <p style="margin: 5px 20px;">
+        Find <strong>educational books for students</strong> across a variety of subjects including <strong>English, Mathematics, Science, History, Geography, and the Arts</strong>. 
+        BookLoop partners with trusted Australian publishers to provide up-to-date resources that meet classroom requirements and support independent learning. 
+        Whether you’re a school administrator sourcing <strong>bulk textbook orders</strong>, a parent preparing for the new term, or a teacher updating your classroom library, BookLoop is your one-stop online bookstore for all <strong>education and teaching materials</strong>.
+        </p>
+
+    {{/contains}}
+  </div>
+   
+    {{> components/products/schema}}
+
+
+{{/partial}}
+{{> layout/base}}

@@ -1,0 +1,72 @@
+<div class="container">
+    <textarea id="categories-data" style="display:none;">{{{json categories}}}</textarea>
+    <div id="category-container" data-category-id={{id}} class="slick-list draggable haloSubCategories"></div>
+</div>
+
+<style>
+.custom-subcategories{
+    font-weight: 400 !important;
+    display: block;
+    font-weight: 400;
+    letter-spacing: 0;
+    padding: .5rem 1.5rem;
+    cursor: pointer;
+    pointer-events: auto;
+    border: 1px solid #f7f7f7;
+    color: #232323;
+    border-radius: 2rem;
+    background: #f7f7f7;
+    text-transform: capitalize;
+
+    width: initial !important;
+    margin-right: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+.custom-subcategories:hover{
+    color: #01281a;
+    background-color: #fff;
+    border-color: #01281a;
+}
+.custom-subcategories > a{
+    color: #232323;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Grab the JSON string and parse it
+    const textarea = document.getElementById('categories-data');
+    const container = document.getElementById('category-container');
+    if (!textarea || !container) return;
+
+    let categories;
+    try {
+        categories = JSON.parse(textarea.value);
+    } catch (err) {
+        console.error("Invalid category data:", err);
+        return;
+    }
+
+    const targetId = parseInt(container.dataset.categoryId, 10);
+
+    // Find the category by ID
+    const category = categories.find(cat => parseInt(cat.id) === targetId);
+
+    if (!category) {
+        container.innerHTML = `<p>Category not found.</p>`;
+        return;
+    }
+
+    // Build HTML for its children
+    if (category.children && category.children.length > 0) {
+        let html = `<h1 class="page-heading">${category.name} Books</h1><div class="slick-track" style="padding: 1rem 0 1.5rem;">`;
+        category.children.forEach(child => {
+            html += `<div class="custom-subcategories"><a href="${child.url}">${child.name}</a></div>`;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+    } else {
+        container.innerHTML = `<p>No subcategories found for ${category.name}.</p>`;
+    }
+});
+</script>

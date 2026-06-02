@@ -1,0 +1,242 @@
+{{#if banners.bottom}}
+    <div class="banners" data-banner-location="bottom">
+        {{#each (limit banners.bottom_metadata 1)}}
+            <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-name="{{this.banner-name}}">
+                <div data-event-type="promotion-click">
+                    {{{this.content}}}
+                </div>
+            </div>
+        {{/each}}
+    </div>
+{{/if}}
+
+{{{region name="home_policy_block--global"}}}
+{{{region name="home_policy_block"}}}
+
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <section class="footer-info{{#all (if theme_settings.footer_info_logo) (if theme_settings.footer-info-1-heading) (if theme_settings.footer-info-2-heading) (if theme_settings.footer-info-3-heading) (if theme_settings.footer-info-4-heading)}} footer-info-show-all{{else}} footer-info-no-show-all{{/all}}">
+            {{#if theme_settings.footer_info_logo}}
+                <article class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="1" data-section-type="storeInfo">
+                    {{#if theme_settings.footer_info_logo}}
+                        <div class="footer-info__logo">
+                            <img src="https://cdn11.bigcommerce.com/s-{{settings.store_hash}}/{{theme_settings.footer_info_logo}}" alt="Logo" width="258" height="53">
+                        </div>
+                    {{/if}}
+                    <address>{{nl2br settings.address}}</address>
+                    
+
+                    {{#if theme_settings.halo_homepage_layout_1}}
+                        {{#if settings.phone_number}}
+                            <p class="footer-info__phone"><a href="tel:{{settings.phone_number}}"><svg><use xlink:href="#icon-chat" /></svg> <span>{{lang 'footer.call_us' phone_number=settings.phone_number}}</span></a></p>
+                        {{/if}}
+
+                        {{#if theme_settings.info_email_support}}
+                            <p class="footer-info__phone"><a href="mailto:{{theme_settings.info_email_support}}"><svg><use xlink:href="#icon-mail" /></svg> <span>{{theme_settings.info_email_support}}</span></a></p>
+                        {{/if}}
+                    {{else}}
+                        {{#if settings.phone_number}}
+                            <p class="footer-info__phone"><a href="tel:{{settings.phone_number}}"><span>{{lang 'footer.home2_call_us' phone_number=settings.phone_number}}</span></a></p>
+                        {{/if}}
+
+                        {{#if theme_settings.info_email_support}}
+                            <p class="footer-info__phone"><a href="mailto:{{theme_settings.info_email_support}}"><span>{{lang 'footer.home2_email' email=theme_settings.info_email_support}}</span></a></p>
+                        {{/if}}
+
+                        {{#if theme_settings.show_social-links}}
+                            <div class="footer-info-col--social">
+                                {{> components/common/social-links}}
+                            </div>
+                        {{/if}}
+                    {{/if}}
+
+                    {{#if theme_settings.footer-info-1-heading}}
+                        <div class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="2" data-section-type="footer-categories">
+                            <h3 class="footer-info-heading footer-info-heading--toggle">{{theme_settings.footer-info-1-heading}}</h3>
+                            <ul class="footer-info-list">
+                                {{#each (limit categories theme_settings.categories_show_footer_limit)}}
+                                    <li>
+                                        <a href="{{url}}"><span>{{name}}</span></a>
+                                    </li>
+                                {{/each}}
+                            </ul>
+                        </div>
+                    {{/if}}
+                </article>
+            {{/if}}
+
+            {{!--{{#if theme_settings.footer-info-1-heading}}
+                <article class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="2" data-section-type="footer-categories">
+                    <h3 class="footer-info-heading footer-info-heading--toggle">{{theme_settings.footer-info-1-heading}}</h3>
+                    <ul class="footer-info-list">
+                        {{#each (limit categories theme_settings.categories_show_footer_limit)}}
+                            <li>
+                                <a href="{{url}}"><span>{{name}}</span></a>
+                            </li>
+                        {{/each}}
+                    </ul>
+                </article>
+            {{/if}}--}}
+
+            {{#if theme_settings.footer-info-2-heading}}
+                <article class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="3" data-section-type="footer-webPages">
+                    <h3 class="footer-info-heading footer-info-heading--toggle">{{theme_settings.footer-info-2-heading}}</h3>
+                    <ul class="footer-info-list">
+                        {{#if theme_settings.footer-info-2-text1}}
+                            <li><a href="{{theme_settings.footer-info-2-link1}}"><span>{{theme_settings.footer-info-2-text1}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-2-text2}}
+                            <li><a href="{{theme_settings.footer-info-2-link2}}"><span>{{theme_settings.footer-info-2-text2}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-2-text3}}
+                            <li><a href="{{theme_settings.footer-info-2-link3}}"><span>{{theme_settings.footer-info-2-text3}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-2-text4}}
+                            <li><a href="{{theme_settings.footer-info-2-link4}}"><span>{{theme_settings.footer-info-2-text4}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-2-text5}}
+                            <li><a href="{{theme_settings.footer-info-2-link5}}"><span>{{theme_settings.footer-info-2-text5}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-2-text6}}
+                            <li><a href="{{theme_settings.footer-info-2-link6}}"><span>{{theme_settings.footer-info-2-text6}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-2-text7}}
+                            <li><a href="{{theme_settings.footer-info-2-link7}}"><span>{{theme_settings.footer-info-2-text7}}</span></a></li>
+                        {{/if}}
+                        {{#if settings.gift_certificates_enabled}}
+                            <li>
+                                <a href="{{urls.gift_certificate.purchase}}"
+                                   aria-label="{{lang 'common.gift_cert'}}"
+                                >
+                                    {{lang 'common.gift_cert'}}
+                                </a>
+                            </li>
+                        {{/if}}
+                    </ul>
+                </article>
+            {{/if}}
+
+            {{#if theme_settings.footer-info-3-heading}}
+                <article class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="4" data-section-type="footer-webPages">
+                    <h3 class="footer-info-heading footer-info-heading--toggle">{{theme_settings.footer-info-3-heading}}</h3>
+                    <ul class="footer-info-list">
+                        {{#if theme_settings.footer-info-3-text1}}
+                            <li><a href="{{theme_settings.footer-info-3-link1}}"><span>{{theme_settings.footer-info-3-text1}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-3-text2}}
+                            <li><a href="{{theme_settings.footer-info-3-link2}}"><span>{{theme_settings.footer-info-3-text2}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-3-text3}}
+                            <li><a href="{{theme_settings.footer-info-3-link3}}"><span>{{theme_settings.footer-info-3-text3}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-3-text4}}
+                            <li><a href="{{theme_settings.footer-info-3-link4}}"><span>{{theme_settings.footer-info-3-text4}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-3-text5}}
+                            <li><a href="{{theme_settings.footer-info-3-link5}}"><span>{{theme_settings.footer-info-3-text5}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-3-text6}}
+                            <li><a href="{{theme_settings.footer-info-3-link6}}"><span>{{theme_settings.footer-info-3-text6}}</span></a></li>
+                        {{/if}}
+                        {{#if theme_settings.footer-info-3-text7}}
+                            <li><a href="{{theme_settings.footer-info-3-link7}}"><span>{{theme_settings.footer-info-3-text7}}</span></a></li>
+                        {{/if}}
+                    </ul>
+                </article>
+            {{/if}}
+
+            {{#if theme_settings.footer-info-4-heading}}
+                <article class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="5" data-section-type="footer-brands">
+                    <h3 class="footer-info-heading footer-info-heading--toggle">{{theme_settings.footer-info-4-heading}}</h3>
+                    {{#if shop_by_brand.length}}
+                        <ul class="footer-info-list">
+                            {{#each (limit shop_by_brand theme_settings.brand_show_footer_limit)}}
+                                <li>
+                                    <a href="{{url}}" aria-label="{{name}}"><span>{{name}}</span></a>
+                                </li>
+                            {{/each}}
+                            <li><a href="{{urls.brands}}">{{lang 'common.view_all'}}</a></li>
+                        </ul>
+                    {{/if}}
+                </article>
+            {{/if}}
+
+            {{#or theme_settings.show_social-links settings.show_newsletter_box}}
+                <article class="footer-info-col footer-info-col--small halo-fadeInUp" data-halo-animate="6" data-section-type="newsletterSubscription">
+                    {{#or (if theme_settings.halo_homepage_layout_1) (if theme_settings.halo_homepage_layout_3)}}
+                        {{#if theme_settings.show_social-links}}
+                            <h3 class="footer-info-heading footer-info-heading--toggle">{{lang 'social.follow'}}</h3>
+                            <div class="footer-info-col--social">
+                                {{> components/common/social-links}}
+                            </div>
+                        {{/if}}
+                    {{/or}}
+                    {{#if settings.show_newsletter_box}}
+                        {{#if theme_settings.halo_subscription_form}}
+                            {{> components/common/subscription-form}}
+                        {{/if}}
+                    {{/if}}
+                    <!-- {{#if theme_settings.h_dApp}}
+                        <div class="footer-info-rte">
+                            <div class="typography_img">
+                                <img src="https://cdn11.bigcommerce.com/s-{{settings.store_hash}}/product_images/uploaded_images/{{theme_settings.h_dImg1}}" alt="{{theme_settings.h_dImg1}}" />
+                            </div>
+                            <div class="typography_img">
+                                <img src="https://cdn11.bigcommerce.com/s-{{settings.store_hash}}/product_images/uploaded_images/{{theme_settings.h_dImg2}}" alt="{{theme_settings.h_dImg2}}" />
+                            </div>
+                        </div>
+                    {{/if}} -->
+                    {{#if theme_settings.halo_homepage_layout_4}}
+                        {{#if theme_settings.show_social-links}}
+                            <div class="footer-info-col--social">
+                                {{> components/common/social-links}}
+                            </div>
+                        {{/if}}
+                    {{/if}}
+                </article>
+            {{/or}}
+        </section>
+        <section>
+            {{{region name="footer-custom--global"}}}
+        </section>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom__container{{#if theme_settings.show_copyright_footer_2}} has-item-center{{/if}}">
+            <div class="footer-bottom__left" data-halo-animate="7">
+                {{#if theme_settings.show_copyright_footer}}
+                    <div class="footer-copyright">
+                        <p class="powered-by">&copy; {{moment format="YYYY"}} BookLoop Books PTY LTD </p>
+                        <!-- <p class="powered-by">&copy; {{moment format="YYYY"}} {{settings.store_name}}{{lang 'footer.dot'}}</p> -->
+                    </div>
+                {{/if}}
+                {{#if theme_settings.show_powered_by}}
+                    <div class="footer-copyright">
+                        <!--{{{theme_settings.powered_by-text}}}-->
+                        <p class="powered-by">ABN 41 679 685 217 | <a href="/privacy-policy/">Privacy Policy</a> | <a href="/terms-conditions/">Terms Of Business</a> | <a href="/sitemap.php"> Sitemap </a></p>
+                    </div>
+                {{/if}}
+            </div>
+            <div class="footer-bottom__right" data-halo-animate="8">
+                {{#if settings.paypal_commerce_credit_message}}
+                <div class="footer-copyright">
+                    <p class="paypal-credit">{{nl2br settings.paypal_commerce_credit_message}}</p>
+                </div>
+                {{/if}}
+                {{#if theme_settings.show_payments_footer}}
+                    {{> components/common/payment-icons}}
+                {{/if}}
+            </div>
+        </div>
+    </div>
+    {{{region name="ssl_site_seal--global"}}}
+</footer>
+{{#unless theme_settings.halo_recently_viewed_products }}
+    {{#if theme_settings.halo_back_to_top}}
+        <div id="haloBackToTop" class="halo-back-to-top">
+            <a href="#">
+                <svg class="icon"><use xlink:href="#icon-keyboard-arrow-down"></use></svg>
+            </a>
+        </div>
+    {{/if }}
+{{/unless}}

@@ -1,0 +1,39 @@
+<div class="container" style="margin-top: 60px;">
+  <div id="related-products-container-{{group}}-{{uniqueid}}" class="carousel-loading {{headclass}}">
+    <h3 class="title" style="margin: 0 0 27px 0;">
+      <strong>
+        {{#if group '===' 'fiction'}}New Releases in Fiction{{/if}}
+        {{#if group '===' 'kids'}}New Releases in Kids{{/if}}
+        {{#if group '===' 'non-fiction'}}New Releases in Non-Fiction{{/if}}
+        {{#if group '===' 'author'}}
+          More From: 
+          {{#each product.custom_fields}}
+            {{#if name '===' 'Author'}}{{value}}{{/if}}
+          {{/each}}
+        {{/if}}
+        {{#if group '===' 'main'}}<span class="js-title-placeholder"></span>{{/if}}
+        {{#if group '===' 'sub'}}<span class="js-title-placeholder"></span>{{/if}}
+        {{#if group '===' 'product'}} {{title}} {{/if}}
+        {{#if group '===' 'url'}} {{title}} {{/if}}
+      </strong>
+    </h3>
+
+    <div class="carousel-content-loader">
+      <div class="spinner"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.BCCarouselConfigs = window.BCCarouselConfigs || [];
+  window.BCCarouselConfigs.push({
+    containerId: "related-products-container-{{group}}-{{uniqueid}}",
+    PDP_FLAG: "{{product.category}}",
+    group: "{{group}}",
+    buttonName: "{{button-name}}" || "View More",
+    customFields: `{{json product.custom_fields}}`,
+    products: "{{products}}",
+    title: "{{title}}",
+    url: "{{url}}"
+  });
+</script>

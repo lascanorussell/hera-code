@@ -1,0 +1,458 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+products:
+    new:
+        limit: 25
+---
+{{inject 'productId' product.id}}
+{{#partial "page"}}
+<style>
+  .multiple-carousels {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .multiple-carousels.loaded {
+    opacity: 1;
+  }
+
+  .carousel-section {
+    margin-bottom: 60px;
+  }
+
+  .carousel-section .card-img-container {
+    max-width: 100% !important;
+    height: 285px !important;
+  }
+  
+  /* Loader styles */
+    .carousel-loader-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+    }
+    .carousel-loader {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #007bff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+/*Categories*/
+  .halo-block.halo-home-section.popular-categories{
+      background: rgba(233, 233, 233, 1);
+    }
+      .halo-block.halo-home-section.popular-categories.main {
+      background: url(https://cdn11.bigcommerce.com/s-mhoxselkat/images/stencil/original/image-manager/explore-non-fiction.jpg?t=1762767746);
+    }
+  .halo-block.halo-home-section.popular-categories.hobbies {
+      background: url(https://cdn11.bigcommerce.com/s-mhoxselkat/images/stencil/original/image-manager/browse-by-hobbies.jpg?t=1762759858);
+    }
+    .popular-categories h2.title{margin-bottom: 40px}
+  .popular-categories #category-linksspan.homeCategory2__text {
+    padding: 10px 20px;
+    line-height: 22px;
+    margin: 0px;
+    width: 90% !important
+  }
+
+  .popular-categories .homeCategory2__item {
+    height: 68px;
+  }
+
+  .popular-categories .homeCategory2__text {
+    width: 90% !important;
+  }
+
+    .popular-categories #category-links h3 {
+        font-size: 16px;
+        margin-top: 0px;
+        margin-bottom: 0px;
+  }
+  
+  .popular-categories{padding: 20px 10px; margin-top: 22px;}
+
+  @media (min-width: 860px) {
+    .popular-categories{padding: 40px 60px; margin-top: 22px;}
+    .popular-categories .homeCategory2__item {
+        height: 84px !important; margin-bottom: 20px}
+    #category-links h3 {
+      font-size: 21px !important;}
+  }
+</style>
+
+<div class="container">
+    <div class="page-header">
+      <h1 class="page-heading">Fiction Books</h1>
+    </div>
+</div>
+
+
+<!--Popular Categories-->
+<div class="container">
+    <div class="halo-block halo-home-section popular-categories main" id="homeCategory2">
+        <div class="homeCategory2__title halo-block-header">
+            <h2 class="title">Popular In Fiction</h2>
+        </div>
+        <div class="homeCategory2__block" id="category-links">
+            <div class="homeCategory2__slider">
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/cooking-food-and-drink/?sort=newest" title="Fantasy" aria-label="Fantasy">
+                        <span class="homeCategory2__text">
+                            <h3>Cooking, Food & Drink</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/biography-and-literature/biographies/?sort=newest" title="Romance" aria-label="Romance">
+                        <span class="homeCategory2__text">
+                            <h3>Biographies & True Stories</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/health-relationships-and-personal-development/mind-body-spirit/?sort=newest" title="Early Learning" aria-label="Early Learning">
+                        <span class="homeCategory2__text">
+                            <h3>Mind, Body, Spirit</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/handicrafts-decorative-arts-and-crafts/?sort=newest" title="Cooking, Food &amp; Drink" aria-label="Cooking, Food &amp; Drink">
+                        <span class="homeCategory2__text">
+                            <h3>Arts & Crafts</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/finance-business-and-management/?sort=newest" title="Adult Colouring Books" aria-label="Adult Colouring Books">
+                        <span class="homeCategory2__text">
+                            <h3>Business & Finance</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/law/?sort=newest" title="Lifestyle &amp; Wellbeing" aria-label="Lifestyle &amp; Wellbeing">
+                        <span class="homeCategory2__text">
+                            <h3>Law</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/medicine-and-nursing/?sort=newest" title="Contemporary Fiction" aria-label="Contemporary Fiction">
+                        <span class="homeCategory2__text">
+                            <h3>Medicine & Nursing</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/hobbies-quizzes-and-games/?sort=newest" title="Biographies &amp; True Stories" aria-label="Biographies &amp; True Stories">
+                        <span class="homeCategory2__text">
+                            <h3>Hobbies, Quizzes & Games</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/mathematics-and-science/?sort=newest" title="True Crime" aria-label="True Crime">
+                        <span class="homeCategory2__text">
+                            <h3>Mathematics & Science</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/travel-and-holiday/?sort=newest" title="Young Adult" aria-label="Young Adult">
+                        <span class="homeCategory2__text">
+                            <h3>Travel & Holiday</h3>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Carousel-->
+<div class="container">
+    <div class="carousel-loader-wrapper" id="global-carousel-loader">
+        <div class="carousel-loader"></div>
+    </div>
+    
+  <div class="multiple-carousels">
+    <!-- Non-fiction Bestsellers -->
+    <!--add the headclass to center the title header of the carousel-->
+        <!--headclass="halo-block-header" -->
+        {{> components/products/custom-carousel 
+            group="product" 
+            title="Non-Fiction Bestsellers"
+            uniqueid="Non-Fiction Bestsellers"
+            products="/the-let-them-theory-mel-robbins-9781401994136,/photographic-field-guide-birds-of-australia-9781876334789,/the-good-news-of-our-limits-sean-mcgever-9780310114444,/passion-for-holden-joel-wakely-9781925868579,/australian-medicinal-plants--9781877069864,/immortals-of-australian-motorcycle-racing-darryl-flack-9780645207057,/plant-power-luigi-fontana-9781761450884,/the-gut-repair-plan-sarah-di-lorenzo-9781761423840"
+        }}
+    {{{region name="non-fiction_slider-1"}}}
+    {{{region name="non-fiction_promo-1"}}}
+     <!--Biographies, History, and True Stories -->
+    <section class="carousel-section">
+      <h2>Biographies, History, and True Stories</h2>
+      <p> Uncover extraordinary lives and achievements with our <a href="https://www.bookloop.com.au/non-fiction/biography-and-literature/biographies/"><strong>biography books</strong></a> and <a href="https://www.bookloop.com.au/non-fiction/biography-and-literature/biographies/true-stories/"><strong>true stories</strong></a> collection. Explore <a href="https://www.bookloop.com.au/non-fiction/biography-and-literature/biographies/biography-general/arts-and-entertainment/"><strong>arts and entertainment biographies</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/biography-and-literature/biographies/biography-general/sport/"><strong>sports biographies</strong></a>, and historical accounts that celebrate courage, creativity, and
+        innovation. History lovers will enjoy <a href="https://www.bookloop.com.au/non-fiction/history-and-archaeology/"><strong>history and archaeology books</strong></a> that bring the past to life through detailed research and
+        storytelling.</p>
+      <div class="carousel-wrap" data-url="/non-fiction/biography-and-literature/biographies/?sort=newest"></div>
+    </section>
+    {{{region name="non-fiction_promo-1"}}}
+
+    <!-- Cooking, Food and Drinks -->
+    <section class="carousel-section">
+      <h2>Cooking, Food and Drinks</h2>
+      <p>Feed your curiosity and your appetite with <a href="https://www.bookloop.com.au/non-fiction/cooking-food-and-drink/cookbooks-and-recipes/"><strong>cookbooks and recipes</strong></a> that celebrate flavour and culture. From <a href="https://www.bookloop.com.au/non-fiction/cooking-food-and-drink/vegetarian-cooking-and-vegetarianism/"><strong>vegetarian cookbooks</strong></a> to <a href="https://www.bookloop.com.au/non-fiction/cooking-food-and-drink/tv-and-celebrity-chef-cookbooks/"><strong>celebrity chef cookbooks</strong></a>, our range has something for every kitchen. </p>
+      <div class="carousel-wrap" data-url="/non-fiction/cooking-food-and-drink/?sort=newest"></div>
+    </section>
+    
+    <!--Brose by interest-->
+    <div class="container">
+    <div class="halo-block halo-home-section popular-categories hobbies" id="homeCategory2">
+        <div class="homeCategory2__title halo-block-header">
+            <h2 class="title" style="color:#fff">Browse By Interest</h2>
+        </div>
+        <div class="homeCategory2__block" id="category-links">
+            <div class="homeCategory2__slider">
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/handicrafts-decorative-arts-and-crafts/?sort=newest" title="Arts and Crafts" aria-label="Arts and Crafts">
+                        <span class="homeCategory2__text">
+                            <h3>Arts & Crafts</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/health-relationships-and-personal-development/family-and-health/fitness-and-diet/" title="Fitness and Diet" aria-label="Fitness and Diet">
+                        <span class="homeCategory2__text">
+                            <h3>Fitness & Diet</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/transport-cars-boats-roads-and-motor-vehicles/" title="Cars, Boats & Aircrafts" aria-label="Cars, Boats & Aircrafts">
+                        <span class="homeCategory2__text">
+                            <h3>Cars, Boats & Aircrafts</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/handicrafts-decorative-arts-and-crafts/?sort=newest" title="Cooking, Food &amp; Drink" aria-label="Cooking, Food &amp; Drink">
+                        <span class="homeCategory2__text">
+                            <h3>Arts & Crafts</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/finance-business-and-management/?sort=newest" title="Adult Colouring Books" aria-label="Adult Colouring Books">
+                        <span class="homeCategory2__text">
+                            <h3>Business & Finance</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/law/?sort=newest" title="Lifestyle &amp; Wellbeing" aria-label="Lifestyle &amp; Wellbeing">
+                        <span class="homeCategory2__text">
+                            <h3>Law</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/medicine-and-nursing/?sort=newest" title="Contemporary Fiction" aria-label="Contemporary Fiction">
+                        <span class="homeCategory2__text">
+                            <h3>Medicine & Nursing</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/hobbies-quizzes-and-games/?sort=newest" title="Biographies &amp; True Stories" aria-label="Biographies &amp; True Stories">
+                        <span class="homeCategory2__text">
+                            <h3>Hobbies, Quizzes & Games</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/mathematics-and-science/?sort=newest" title="True Crime" aria-label="True Crime">
+                        <span class="homeCategory2__text">
+                            <h3>Mathematics & Science</h3>
+                        </span>
+                    </a>
+                </div>
+                <div class="homeCategory2__item">
+                    <a href="/non-fiction/travel-and-holiday/?sort=newest" title="Young Adult" aria-label="Young Adult">
+                        <span class="homeCategory2__text">
+                            <h3>Travel & Holiday</h3>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Health, Relationships & Personal development -->
+    <section class="carousel-section">
+      <h2>Health, Relationships & Personal development</h2>
+      <p>Support your wellbeing with <a href="https://www.bookloop.com.au/non-fiction/health-relationships-and-personal-development/"><strong>health and wellbeing books</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/health-relationships-and-personal-development/family-and-health/fitness-and-diet/"><strong>fitness and diet guides</strong></a>, and <a href="https://www.bookloop.com.au/non-fiction/health-relationships-and-personal-development/self-help-personal-development-and-practical-advice/popular-psychology/"><strong>self-help and personal development books</strong></a> that inspire positive change.</p>
+      <div class="carousel-wrap" data-url="/non-fiction/health-relationships-and-personal-development/family-and-health/?sort=newest"></div>
+    </section>
+    
+    <!-- Lifestyle, Fashion & Personal Style Guides -->
+    <section class="carousel-section">
+      <h2>Lifestyle, Fashion & Personal Style Guides</h2>
+      <p>...</p>
+      <div class="carousel-wrap" data-url="/non-fiction/lifestyle-fashion-and-personal-style-guides/?sort=newest"></div>
+    </section>
+
+  </div>
+</div>
+
+<!--add the headclass to center the title header of the carousel-->
+<!--headclass="halo-block-header" 
+{{> components/products/custom-carousel 
+    group="product" 
+    title="Staff Picks"
+    uniqueid="staff-picks"
+    products="/not-for-bread-alone-dan-halpern-9780061673825,/how-food-works-dk-9780241289396,/how-food-works-dk-9780241289396,/how-food-works-dk-9780241289396,/how-food-works-dk-9780241289396,/how-food-works-dk-9780241289396"
+}}
+<br />
+
+{{> components/products/custom-carousel 
+    group="product" 
+    title="Other Picks"
+    uniqueid="other-picks"
+    products="/cosmic-eyes-brian-weinerman-9780228892625,/christianity-vs-islam-andrew-k-hoffmann-9780228879374,/christianity-vs-islam-andrew-k-hoffmann-9780228879374,/knight-of-the-seven-kingdoms-george-rr-martin-9780007507672,/mists-of-avalon-marion-zimmer-bradley-9780140177190,/christianity-vs-islam-andrew-k-hoffmann-9780228879374"
+}}
+<br />-->
+
+<!-- For the custom category component, the id refers to the category ID. -->
+<!-- Category ID = last part of the URL when you open a category under Products > Categories: /manage/products/categories/1/edit/{id} -->
+{{> components/products/custom-category id="14443"}}
+<br />
+
+<!--Footer Block-->
+<div class="container">
+  <h2 style="margin: 5px 20px;">Buy Non-Fiction Books Online at BookLoop</h2>
+
+  <h3 style="margin: 5px 20px;">Explore Australia’s Best Non-Fiction Books Collection</h3>
+  <p style="margin: 5px 20px;">
+    Discover the world through ideas, creativity, and real stories with <strong>BookLoop’s non-fiction books</strong>.
+    Our extensive <a href="https://www.bookloop.com.au/non-fiction/"><strong>non-fiction collection</strong></a> spans hundreds of categories—from <a href="https://www.bookloop.com.au/non-fiction/biography-and-literature/biographies/true-stories/"><strong>true stories and biographies</strong></a> to <a href="https://www.bookloop.com.au/non-fiction/history-and-archaeology/"><strong>history books</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/society-and-social-sciences/"><strong>social science titles</strong></a>, and <a href="https://www.bookloop.com.au/non-fiction/philosophy-and-religion/"><strong>philosophy and religion books</strong></a>.
+    Gain insight into world-changing events, influential people, and the forces that shape our lives. Whether you’re
+    searching for <strong>educational non-fiction</strong> or inspiring reads for personal growth, BookLoop has you
+    covered.
+  </p>
+
+
+  <h3 style="margin: 5px 20px;">Lifestyle</h3>
+  <p style="margin: 5px 20px;">
+    Explore your creativity with <a href="https://www.bookloop.com.au/non-fiction/lifestyle-fashion-and-personal-style-guides/"><strong>lifestyle and fashion guides</strong></a> or relax with <a href="https://www.bookloop.com.au/non-fiction/humour-and-riddles/"><strong>humour and riddle books</strong></a> that make reading a joy.
+  </p>
+
+  <h3 style="margin: 5px 20px;">Gardening, Crafts, and Home Projects</h3>
+  <p style="margin: 5px 20px;">
+    Create, grow, and restore with our hands-on range of <a href="https://www.bookloop.com.au/non-fiction/gardening/"><strong>gardening books</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/handicrafts-decorative-arts-and-crafts/"><strong>craft and DIY guides</strong></a>, and <a href="https://www.bookloop.com.au/non-fiction/home-and-house-maintenance/"><strong>home improvement books</strong></a>. Whether you’re nurturing a garden, learning new skills, or
+    transforming your home, BookLoop’s <strong>non-fiction how-to books</strong> make it easy to succeed.
+  </p>
+
+  <h3 style="margin: 5px 20px;">Cars, Technology, Science, and Nature</h3>
+  <p style="margin: 5px 20px;">
+    Explore innovation and discovery with <a href="https://www.bookloop.com.au/non-fiction/transport-cars-boats-roads-and-motor-vehicles/"><strong>car and transport books</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/technology-engineering-agriculture-and-industrial/"><strong>engineering and technology titles</strong></a>, and <a href="https://www.bookloop.com.au/non-fiction/computing-and-information-technology/"><strong>computing and IT books</strong></a>.
+    Science enthusiasts will love our <a href="https://www.bookloop.com.au/non-fiction/mathematics-and-science/"><strong>maths and science books</strong></a> and <a href="https://www.bookloop.com.au/non-fiction/nature-and-the-natural-world-general-interest/"><strong>nature and environment books</strong></a> that celebrate discovery, exploration, and sustainability.
+    For those passionate about travel, don’t miss our <a href="https://www.bookloop.com.au/non-fiction/travel-and-holiday/"><strong>travel and holiday books</strong></a> featuring guides and cultural insights from around the world.
+  </p>
+
+  <h3 style="margin: 5px 20px;">Society, Law, and Business</h3>
+  <p style="margin: 5px 20px;">
+    Gain a deeper understanding of the modern world with <a href="https://www.bookloop.com.au/non-fiction/society-and-social-sciences/"><strong>society and social science books</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/law/"><strong>law and legal studies</strong></a>, and <a href="https://www.bookloop.com.au/non-fiction/finance-business-and-management/"><strong>business and finance books</strong></a> that inspire critical thinking and leadership.
+    Explore ideas shaping industries, technology, and global culture through <a href="https://www.bookloop.com.au/non-fiction/geography-environment-earth-sciences-and-planning/"><strong>geography and environmental studies</strong></a> and <a href="https://www.bookloop.com.au/non-fiction/technology-engineering-agriculture-and-industrial/"><strong>industrial innovation books</strong></a>.
+  </p>
+
+  <h3 style="margin: 5px 20px;">Sports, Hobbies, and Everyday Interests</h3>
+  <p style="margin: 5px 20px;">
+    Stay active and inspired with <a href="https://www.bookloop.com.au/non-fiction/sports-and-active-outdoor-recreation/"><strong>sports and recreation books</strong></a>, <a href="https://www.bookloop.com.au/non-fiction/hobbies-quizzes-and-games/"><strong>hobbies and quizzes books</strong></a>, and titles on <a href="https://www.bookloop.com.au/non-fiction/antiques-vintage-and-collectables/"><strong>antiques and collectables</strong></a>. Whether you love travel, trivia, or restoring vintage finds, you’ll
+    find books that match every interest at <strong>BookLoop</strong> — Australia’s trusted destination for
+    <strong>non-fiction reading</strong>.
+  </p>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const $loader = $('#global-carousel-loader');
+    const $container = $('.multiple-carousels');
+    const $carousels = $('.carousel-wrap');
+
+    // if ($carousels.length === 0) return;
+    if ($carousels.length === 0) {
+        $loader.hide();
+        return;
+      }
+  
+    // Collect all URLs and map to promises
+    const fetchPromises = $carousels.map((_, el) => {
+      const url = el.getAttribute('data-url');
+      return new Promise((resolve, reject) => {
+        stencilUtils.api.getPage(url, { template: 'products/carousel-3' }, (err, response) => {
+          if (err) {
+            console.error(`Failed to load: ${url}`, err);
+            $(el).html('<p class="error-message">Unable to load products.</p>');
+            resolve();
+          } else {
+            $(el).html(response);
+            resolve(el);
+          }
+        });
+      });
+    }).get();
+
+    // Once all are fetched, initialize Slick and reveal
+    Promise.all(fetchPromises).then(() => {
+      $carousels.each(function () {
+        const $this = $(this);
+        // Only init slick if it has content and not already initialized
+        if ($this.html().trim() && !$this.hasClass('slick-initialized')) {
+          $this.slick({
+            slidesToShow: 5,
+            slidesToScroll: 5,
+            autoplay: false,
+            autoplaySpeed: 3000,
+            dots: true,
+            arrows: true,
+            responsive: [
+              { breakpoint: 1024, settings: { slidesToShow: 4 } },
+              { breakpoint: 768, settings: { slidesToShow: 4 } },
+              { breakpoint: 480, settings: { slidesToShow: 2 } }
+            ]
+          });
+        }
+      });
+
+      // Reveal all content smoothly
+    //   $container.addClass('loaded');
+      
+      $loader.fadeOut(300, () => {
+           $container.addClass('loaded');
+      });
+    }).catch(err => {
+      console.error('Unexpected error during carousel loading:', err);
+      $container.addClass('loaded'); // prevent permanent blank screen
+    });
+  });
+</script>
+{{/partial}}
+
+{{> layout/base}}

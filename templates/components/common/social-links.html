@@ -1,0 +1,50 @@
+{{#if social_media}}
+    <ul class="socialLinks socialLinks--alt">
+        {{#each social_media}}
+            <li class="socialLinks-item">
+                <a class="icon icon--{{display_name}}" href="{{url}}" target="_blank" rel="noopener" aria-label="Open {{display_name}} in a new tab">
+                    <svg class="icon" role="img" aria-label="{{display_name}}">
+                        <title>{{display_name}}</title>
+                        <desc>{{display_name}}</desc>
+                        {{#if display_name '===' 'twitter'}}
+                            <use xlink:href="#icon-x"></use>
+                        {{else}}
+                            <use xlink:href="#icon-{{display_name}}"></use>
+                        {{/if}}
+                    </svg>
+                </a>
+            </li>
+        {{/each}}
+            <li class="socialLinks-item">
+                <a class="icon icon--tiktok" href="https://www.tiktok.com/@bookloop.au" target="_blank" rel="noopener" aria-label="Open TikTok in a new tab">
+                    <svg class="icon" role="img" aria-label="TikTok">
+                        <title>TikTok</title>
+                        <desc>TikTok</desc>
+                        <use xlink:href="#icon-tiktok"></use>
+                    </svg>
+                </a>
+            </li>
+        {{#if theme_settings.social_icon_google_plus_link}}
+            <li class="socialLinks-item google-plus">
+                <a class="icon icon--google-plus" href="{{theme_settings.social_icon_google_plus_link}}" target="_blank" rel="noopener" aria-label="Open Google Plus Social Media in a new tab">
+                    <svg class="icon" role="img" aria-label="Google Plus">
+                        <title>Google Plus</title>
+                        <desc>Google Plus</desc>
+                        <use xlink:href="#icon-google-plus"></use>
+                    </svg>
+                </a>
+            </li>
+        {{/if}}
+        {{#if theme_settings.social_icon_snapchat_link}}
+            <li class="socialLinks-item snapchat">
+                <a class="icon icon--snapchat" href="{{theme_settings.social_icon_snapchat_link}}" target="_blank" rel="noopener" aria-label="Open Snapchat Social Media in a new tab">
+                    <svg class="icon" role="img" aria-label="Snapchat Ghost">
+                        <title>Snapchat Ghost</title>
+                        <desc>Snapchat Ghost</desc>
+                        <use xlink:href="#icon-snapchat-ghost"></use>
+                    </svg>
+                </a>
+            </li>
+        {{/if}}
+    </ul>
+{{/if}}

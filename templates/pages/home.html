@@ -1,0 +1,569 @@
+---
+products:
+    new:
+        limit: {{theme_settings.homepage_new_products_count}}
+    featured:
+        limit: {{theme_settings.homepage_featured_products_count}}
+    top_sellers:
+        limit: {{theme_settings.homepage_top_products_count}}
+carousel: {{theme_settings.homepage_show_carousel}}
+blog:
+    recent_posts:
+        limit: {{theme_settings.homepage_blog_posts_count}}
+        summary: {{theme_settings.blog_sDescLimit}}
+---
+{{#partial "hero"}}
+    {{{region name="home_below_menu"}}}
+
+    {{#if theme_settings.halo_homepage_layout_1}}
+        {{{region name="home_service_1"}}}
+
+        {{{region name="home_service_2"}}}
+    {{/if}}
+    
+    {{#and carousel carousel.slides.length}}
+        {{> components/carousel arrows=theme_settings.homepage_show_carousel_arrows}}
+    {{/and}}
+    <!-- {{{region name="home_below_carousel"}}} -->
+{{/partial}}
+
+{{#partial "page"}}
+    <div class="main full">
+        {{#if theme_settings.halo_homepage_layout_1}}
+        
+            {{#if theme_settings.home_product_block_tab '==' 'Featured'}}
+                {{> components/halothemes/product/halo-product-tab-by-category 
+                    data-sort-tab="?sort=featured" 
+                    productsnew=products.new
+                    title=theme_settings.home_product_block_tab-title
+                }}
+            {{else if theme_settings.home_product_block_tab '==' 'New'}}
+                {{> components/halothemes/product/halo-product-tab-by-category 
+                    data-sort-tab="?sort=newest" 
+                    productsnew=products.new
+                    title=theme_settings.home_product_block_tab-title
+                }}
+            {{else if theme_settings.home_product_block_tab '==' 'Top'}}
+                {{> components/halothemes/product/halo-product-tab-by-category 
+                    data-sort-tab="?sort=bestselling" 
+                    productsnew=products.new
+                    title=theme_settings.home_product_block_tab-title
+                }}
+            {{/if}}
+                
+            {{{region name="home_banner_1"}}}
+
+            <!-- {{> components/products/custom-carousel headclass="halo-block-header" group="fiction" button-name="Explore More in Fiction"}} -->
+            <!-- {{> components/products/custom-carousel headclass="halo-block-header" group="kids" button-name="Explore More in Kids, Teens & YA"}} -->
+            <!-- {{> components/products/custom-carousel headclass="halo-block-header" group="non-fiction" button-name="Explore More in Non-Fiction"}} -->
+
+            {{{region name="home_category"}}}
+
+            {{#if theme_settings.home_product_block-1 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                }}
+            {{/if}}
+                
+            {{{region name="home_banner_2"}}}
+
+            {{{region name="home_banner_3"}}}
+
+            {{#if theme_settings.home_product_block-3 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                }}
+            {{/if}}
+
+            {{{region name="home_banner_4"}}}
+
+            {{{region name="home_banner_5"}}}
+
+            {{#if theme_settings.home_product_block-4 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                }}
+            {{/if}}
+
+            {{{region name="home_banner_6"}}}
+
+            {{{region name="home_banner_7"}}}
+
+            {{> components/halothemes/home/home-recent-posts post=blog.recent_posts}}
+
+            {{{region name="home_instagram"}}}
+
+            {{{region name="home_banner_text"}}}
+        {{else if theme_settings.halo_homepage_layout_2}}
+            {{{region name="home_category_featured_1"}}}
+
+            {{{region name="home_popular_category"}}}
+
+            {{#if theme_settings.home_product_block-1 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                    show_dots_bar="true"
+                }}
+            {{/if}}
+
+            {{{region name="home_lookbook_1"}}}
+
+            {{#if theme_settings.home_product_block-3 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                    show_dots_bar="true"
+                }}
+            {{/if}}
+
+            {{#if theme_settings.home_product_block-4 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                    show_dots_bar="true"
+                }}
+            {{/if}}
+
+            {{{region name="home_instagram_2"}}}
+
+            {{{region name="home_category_featured_2"}}}
+
+            {{{region name="home_lookbook_2"}}}
+
+            {{{region name="home_customer_reviews_2"}}}
+
+            {{> components/halothemes/home/home-recent-posts post=blog.recent_posts}}
+        {{else if theme_settings.halo_homepage_layout_3}}
+            {{{region name="home_halo_six_banners"}}}
+
+            {{#if theme_settings.home_product_block-1 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                    show_dots_bar="true"
+                }}
+            {{/if}}
+
+            {{{region name="home_banner_9"}}}
+
+            {{#if theme_settings.home_product_block-3 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                    show_dots_bar="true"
+                }}
+            {{/if}}
+
+            {{{region name="home_image_gallery"}}}
+
+            {{#if theme_settings.home_product_block-4 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                    show_dots_bar="true"
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                    show_dots_bar="true"
+                }}
+            {{/if}}
+
+            {{{region name="home_instagram"}}}
+        {{else if theme_settings.halo_homepage_layout_4}}
+            {{{region name="home_shop_category"}}}
+
+            {{{region name="home_banner_parallax_1"}}}
+
+            {{#if theme_settings.home_product_block-1 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                }}
+            {{else if theme_settings.home_product_block-1 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-1-title
+                    link=theme_settings.home_product_block-1-link
+                    block_id="halo-product-block-1"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_1_layout
+                }}
+            {{/if}}
+
+            {{{region name="home_banner_parallax_2"}}}
+
+            {{#if theme_settings.home_product_block-3 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                }}
+            {{else if theme_settings.home_product_block-3 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-3-title
+                    link=theme_settings.home_product_block-3-link
+                    block_id="halo-product-block-3"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_3_layout
+                }}
+            {{/if}}
+
+            {{{region name="home_banner_parallax_3"}}}
+
+            {{#if theme_settings.home_product_block-4 '==' 'Featured'}}
+                {{> components/products/featured
+                    products=products.featured
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'New'}}
+                {{> components/products/new
+                    products=products.new
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                }}
+            {{else if theme_settings.home_product_block-4 '==' 'Top'}}
+                {{> components/products/top
+                    products=products.top_sellers
+                    productsnew=products.new
+                    title=theme_settings.home_product_block-4-title
+                    link=theme_settings.home_product_block-4-link
+                    block_id="halo-product-block-4"
+                    block_limit=theme_settings.home_product_block_limit
+                    block_column=theme_settings.home_product_block_col
+                    block_layout=theme_settings.home_product_block_4_layout
+                }}
+            {{/if}}
+            {{> components/halothemes/home/home-recent-posts post=blog.recent_posts style=home3}}
+            {{#if settings.show_newsletter_box}}
+                {{#if theme_settings.halo_subscription_form}}
+                    {{> components/halothemes/home/home-subscription-form}}
+                {{/if}}
+            {{/if}}
+
+            {{{region name="home_customer_reviews_2"}}}
+        {{/if}}
+        <!--div class="content" style="margin:10px 20px">
+            <h2>Buy Books Online in Australia | Australian Authors, Kids’ Books, Tarot Cards, Games & More at BookLoop</h2>
+            <p>Welcome to BookLoop – your friendly Australian destination to buy books online and discover a world of stories, knowledge, and imagination. Whether you're looking for captivating <a href="/fiction">fiction</a>, insightful <a href="/non-fiction/">non-fiction</a>, or inspiring reads for young minds, BookLoop is your one-stop online bookstore for books that matter. We’re proud to stock a diverse and growing collection of books by <a href="">Australian authors</a>, with fast shipping and personalised service you can count on.</p>
+            <p>Explore our wide range of books across <a href="/fiction">all genres—fiction books</a>, <a href="/non-fiction">non-fiction books</a>, <a href="/non-fiction/biography-and-literature/biographies/">biographies</a>, <a href="/non-fiction/biography-and-literature/biographies/memoirs/">memoirs</a>, <a href="fiction/romance/">romance</a>, <a href="/fiction/crime-mystery/">crime and mystery</a>, <a href="/fiction/thriller-and-suspense/">thrillers</a>, <a href="/fiction/fantasy/">fantasy</a>, and <a href="/fiction/general-and-literary-fiction/">literary fiction</a>. Our <a href="/kids-teens-and-ya/"></a>children's and young adult section is packed with thoughtful and empowering titles, including books on mental health, ADHD, body image, emotional regulation, and confidence building. Whether you're a parent, teacher, or caregiver, you’ll find meaningful books to support the kids and teens in your life.</p>
+            <p>But we’re more than just books. At BookLoop, you can also shop a carefully chosen range of <a href="/non-fiction/health-relationships-and-personal-development/mind-body-spirit/fortune-telling-and-divination/fortune-telling-by-cards-cartomancy/tarot/">tarot and oracle cards</a>, perfect for self-reflection, spiritual guidance, or unique gifting. For families and puzzle lovers, we stock a fun and engaging variety of <a href="non-fiction/hobbies-quizzes-and-games/">Hobbies</a> <a href="/non-fiction/hobbies-quizzes-and-games/indoor-games/">games</a> and <a href="/non-fiction/hobbies-quizzes-and-games/puzzles-and-quizzes/">puzzles</a> that bring people together and offer a break from screens. Dive into our <a href="/graphic-novels/">graphic novels</a> and <a href="/graphic-novels/graphic-novel-comic-book-and-manga-styles/manga-and-east-asian-style-tradition-comic-books/">Manga collection</a>, featuring everything from indie favourites to bestselling series—great for both teens and adult readers. And yes, <a href=""></a>Pokémon fans, we’ve got you covered with a growing selection of <a href="">Pokémon books, activity sets, and collectibles</a> that kids (and nostalgic adults) absolutely love.</p>
+            <p>At BookLoop, we make it simple and enjoyable to buy books online in Australia. Our store is designed to help you browse with ease, shop securely, and find books, games, and gifts that truly resonate. Whether you're after a page-turner for the holidays, an educational title for school, or a mindfulness card deck for yourself or a friend, BookLoop brings it all to your fingertips—while supporting Australian creators and encouraging a lifelong love of reading.</p>
+            <p>Our range includes <strong>student textbooks, workbooks, teacher guides, assessment tools, and literacy support resources</strong>. Educators can explore focused content on <a href="https://www.bookloop.com.au/kids-teens-and-ya/educational-material/language-literature-and-literacy/">language, literacy and literature</a>, as well as <a href="https://www.bookloop.com.au/non-fiction/society-and-social-sciences/education/teaching-of-a-specific-subject/">subject-specific teaching resources</a> for Maths, Science, History, and more. We also offer resources tailored to specific school settings, including <a href="https://www.bookloop.com.au/non-fiction/society-and-social-sciences/education/schools-and-pre-schools/">early years centres, primary schools, and high schools</a>.</p>
+            <p>Start exploring today and find your next favourite read, game, or gift—because at BookLoop, there’s always something new to discover.</p>
+        </div-->
+    </div>
+{{/partial}}
+{{> layout/base}}

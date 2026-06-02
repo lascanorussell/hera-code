@@ -1,0 +1,33 @@
+<nav class="navPages">
+    <ul class="navPages-list{{#if theme_settings.haloMegamenu}} navPages-list-megamenu{{/if}}{{#if theme_settings.navigation_design '!==' 'simple'}} navPages-list-depth-max{{/if}}">
+        <li class="custom-nav navPages-item navPages-item-page">
+            <a class="navPages-action navPages-action-lv1 no-subMenu navPages-action-end" data-label="/" href="/" aria-label="Home" data-index="0">
+                <span class="text">Home</span>
+            </a>
+        </li>
+        {{#each categories}}
+            {{#if name '!=' ../theme_settings.halo_menu_tab_title_2}}
+                <li class="navPages-item{{#if children}} has-dropdown{{/if}}">
+                    {{#if ../theme_settings.navigation_design '===' 'simple'}}
+                        {{> components/common/navigation-list}}
+                    {{/if}}
+                    {{#if ../theme_settings.navigation_design '===' 'alternate'}}
+                        {{> components/common/navigation-list-alternate}}
+                    {{/if}}
+                </li>
+            {{/if}}
+        {{/each}}
+        <li class="custom-nav navPages-item navPages-item-page">
+            <a class="navPages-action navPages-action-lv1 no-subMenu navPages-action-end" data-label="/games-puzzles/" href="/games-puzzles/" aria-label="Games & Puzzles" data-index="0">
+                <span class="text">Games & Puzzles</span>
+            </a>
+        </li>
+        {{#unless theme_settings.hide_content_navigation}}
+            {{#each pages}}
+                <li class="navPages-item navPages-item-page{{#if children}} has-dropdown{{/if}}">
+                    {{> components/common/navigation-list-alternate}}
+                </li>
+            {{/each}}
+        {{/unless}}
+    </ul>
+</nav>

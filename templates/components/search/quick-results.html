@@ -1,0 +1,108 @@
+<div class="quickResults-wrapper">
+    {{#if theme_settings.halo-trending-now}}
+        <div class="quickResults-item quickResults-text {{#if product_results.products}}display-results{{/if}}">
+            {{#if theme_settings.halo-trending-now-title}}
+                <h3 class="quickResults-title">{{theme_settings.halo-trending-now-title}}</h3>
+            {{/if}}
+            <ul class="productGrid-search">
+                {{#if theme_settings.halo-trending-now-1}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-1)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-1}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-2}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-2)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-2}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-3}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-3)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-3}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-4}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-4)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-4}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-5}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-5)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-5}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-6}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-6)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-6}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-7}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-7)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-7}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-8}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-8)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-8}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-9}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-9)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-9}}
+                        </a>
+                    </li>
+                {{/if}}
+                {{#if theme_settings.halo-trending-now-10}}
+                    <li class="search-item">
+                        <a class="link" href="/search.php?search_query={{lowercase (plusify theme_settings.halo-trending-now-10)}}&section=product">
+                            <svg class="icon"><use xlink:href="#icon-search"></use></svg>{{theme_settings.halo-trending-now-10}}
+                        </a>
+                    </li>
+                {{/if}}
+            </ul>
+            <button class="quickResults-close" type="button" title="Close">
+                <span class="aria-description--hidden">Close</span>
+                <span aria-hidden="true">×</span>
+            </button>
+        </div>
+    {{/if}}
+    <div id="quickResults-product2" class="quickResults-item quickResults-product">
+        {{#if product_results.products}}
+            <h3 class="quickResults-title">{{lang 'search.results.title'}} ({{pagination.product_results.total}})</h3>
+            <ul class="productGrid haloCustomScrollbar-x" data-list-name="Quick Search Results">
+                {{#each (limit product_results.products theme_settings.quickSearchResultLimit)}}
+                    <li class="product">
+                        {{> components/halothemes/search/halo-quick-results-tmp-2 settings=../settings theme_settings=../theme_settings customer=../customer event="list" position=(add @index 1) productsnew=../productsnew}}
+                    </li>
+                {{/each}}
+            </ul>
+
+            <div class="quickResults-button">
+                <a class="button button--primary" href="/search.php?search_query={{lowercase (plusify forms.search.query)}}&section=product">
+                    <span class="text">Shop Now</span>
+                </a>
+            </div>
+        {{else}}
+            <h3 class="quickResults-title">{{lang 'search.results.title'}} ({{pagination.product_results.total}})</h3>
+            <p class="quickSearchMessage">
+                {{{lang 'search.results.quick_count' count=pagination.product_results.total search_query=(sanitize forms.search.query) }}}
+            </p>
+        {{/if}}
+    </div>
+</div>

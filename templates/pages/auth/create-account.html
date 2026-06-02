@@ -1,0 +1,52 @@
+{{inject 'passwordRequirements' settings.password_requirements}}
+{{inject 'recaptchaTitle' (lang 'create_account.recaptcha_title')}}
+{{inject 'token' settings.storefront_api.token}}
+{{#partial "page"}}
+<div class="container">
+    <div class="breadcrumb-wrapper">
+        {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+    </div>
+    <div class="page page-account">
+        <div class="page-header">
+            <h1 class="page-heading">{{lang 'create_account.heading' }}</h1>
+        </div>
+         <main class="page-content">
+            <div class="account">
+                <div class="account-body">
+                    {{#if forms.create_account.error}}
+                        {{> components/common/alert/alert-error forms.create_account.error}}
+                    {{/if}}
+                    {{#if settings.account_creation_enabled}}
+                        <form data-create-account-form class="form">
+                            <div class="form-row form-row--half">
+                                {{#each forms.create_account.account_fields }}
+                                    {{{dynamicComponent 'components/common/forms'}}}
+                                {{/each}}
+                                {{#each forms.create_account.address_fields }}
+                                    {{{dynamicComponent 'components/common/forms'}}}
+                                {{/each}}
+                                
+                                {{{ forms.create_account.recaptcha.markup}}}
+                                {{inject 'required' (lang 'common.required')}}
+                                {{inject 'state_error' (lang 'errors.state_error')}}
+                            </div>
+                            {{{ forms.create_account.recaptcha.markup}}}
+
+                            <div id="create-account-agreement">
+                                <p>By creating an account, I agree to Bookloop's <a href="/terms-conditions/" target="_blank">Terms of Business</a> and <a href="/privacy-policy/" target="_blank">Privacy Policy</a></p>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="button button--tertiary" value="{{lang 'forms.create_account.submit_value' }}">{{lang 'forms.create_account.submit_value' }}</button>
+                            </div>
+                        </form>
+                    {{/if}}
+                </div>
+            </div>
+        </main>
+
+        {{{region name="home_banner_1"}}}
+    </div>
+</div>
+{{/partial}}
+{{> layout/base}}

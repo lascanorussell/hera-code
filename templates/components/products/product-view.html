@@ -1,0 +1,813 @@
+<div class="productView halo-productView" 
+    data-event-type="product"
+    data-entity-id="{{product.id}}"
+    data-name="{{product.title}}"
+    data-product-category="
+    {{#each product.category}}
+        {{#if @last}}{{this}}{{else}}{{this}}, {{/if}}
+    {{/each}}"
+    data-product-brand="{{product.brand.name}}"
+    data-product-price="
+    {{#or customer (unless settings.hide_price_from_guests)}}
+        {{#if product.price.with_tax}}
+            {{product.price.with_tax.value}}
+        {{else}}
+            {{product.price.without_tax.value}}
+        {{/if}}
+    {{else}}
+        {{lang 'common.login_for_pricing'}}
+    {{/or}}"
+    data-product-variant="single-product-option"
+>
+    <div class="halo-productView-left productView-images zoom-image" data-image-gallery>
+        <div class="productView-images-wrapper">
+            <div class="productView-image-wrapper">
+                {{#if theme_settings.halo-label-product}}
+                    <div class="halo-badges halo-badges-{{theme_settings.halo-label-product-position}}">
+                        {{#each productsnew}}
+                            {{#if id '==' ../product.id}}
+                                <div class="new-badge halo-badge">
+                                    <span class="text">{{lang 'products.new_label'}}</span>
+                                </div>
+                            {{/if}}
+                        {{/each}}
+                        {{#or product.price.non_sale_price_with_tax product.price.non_sale_price_without_tax}}
+                            <div class="sale-badge halo-badge">
+                                {{#if theme_settings.sale_badges_type '==' 'percent'}}
+                                    {{#if product.price.non_sale_price_with_tax}}
+                                        <span class="text">{{lang 'products.sale_label'}}{{round (subtract 100 (multiply (divide product.price.with_tax.value product.price.non_sale_price_with_tax.value) 100)) 0}}%</span>
+                                    {{/if}}
+                                    {{#if product.price.non_sale_price_without_tax}}
+                                        <span class="text">{{lang 'products.sale_label'}}{{round (subtract 100 (multiply (divide product.price.without_tax.value product.price.non_sale_price_without_tax.value) 100)) 0}}%</span>
+                                    {{/if}}
+                                {{else}}
+                                    <span class="text">{{lang 'common.badge_sale'}}</span>
+                                {{/if}}
+                            </div>
+                        {{/or}}
+                        {{#each product.custom_fields}}
+                            {{#if name '===' '__customlabel'}}
+                                <div class="custom-badge halo-badge">
+                                    <span class="text">{{{value}}}</span>
+                                </div>
+                            {{/if}}
+                        {{/each}}
+                        {{#unless product.can_purchase}}
+                            {{#if product.out_of_stock}}
+                                {{#if product.out_of_stock_message}}
+                                    <div class="soldOut-badge halo-badge">
+                                        <span class="text">{{lang 'products.sold_out_label'}}</span>
+                                    </div>
+                                {{else}}
+                                    <div class="soldOut-badge halo-badge">
+                                        <span class="text">{{lang 'products.sold_out_label'}}</span>
+                                    </div>
+                                {{/if}}
+                            {{/if}}
+                        {{/unless}}
+                    </div>
+                {{/if}}
+                {{#if product.images.length '>' 0}}
+                    <div class="productView-nav"
+                        data-slick='{
+                            "fade": true,
+                            "arrows": false,
+                            "dots": false,
+                            "infinite": false,
+                            "slidesToShow": 1,
+                            "slidesToScroll": 1
+                        }'>
+                        {{#each product.images}}
+                            <figure class="productView-image" 
+                                data-fancybox="images" 
+                                href="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}" 
+                                data-image-gallery-main
+                                data-image-gallery-main-quick-view
+                                data-zoom-image="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}"
+                                data-image-gallery-new-image-url="{{getImageSrcset this use_default_sizes=true}}"
+                                data-image-gallery-new-image-srcset="{{getImageSrcset this use_default_sizes=true}}">
+                                <div class="productView-img-container">
+                                    <a href="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}">
+                                        {{> components/common/responsive-img
+                                            image=this
+                                            class="productView-image--default"
+                                            fallback_size=../theme_settings.product_size
+                                            lazyload="disabled"
+                                            default_image=../theme_settings.default_image_product
+                                            otherAttributes="data-main-image"
+                                        }}
+                                    </a>
+                                </div>
+                            </figure>
+                        {{/each}}
+                        {{#if product.videos.list.length}}
+                            {{#each product.videos.list}}
+                                <div data-slick-position="{{add ../product.images.length @index}}">
+                                    <figure class="productView-image">
+                                        <div class="productView-img-container">
+                                            <a href="//www.youtube.com/embed/{{id}}">
+                                                <img class="lazyload" src="{{#if ../theme_settings.halo_homepage_layout_1}}{{cdn 'img/loading.svg'}}{{else}}{{cdn 'img/loading_2.svg'}}{{/if}}" data-src="//i.ytimg.com/vi/{{id}}/hqdefault.jpg" data-sizes="auto" alt="{{../product.title}}" title="{{../product.title}}">
+                                            </a>
+                                            <div class="productView-video">
+                                                <div data-youtube="{{id}}"></div>
+                                            </div>
+                                        </div>
+                                    </figure>
+                                </div>
+                            {{/each}}
+                        {{/if}}
+                    </div>
+
+                    <div class="productView-nav productView-nav-mobile"
+                        data-product-image-length="{{product.images.length}}"
+                        data-product-video-length="{{product.videos.list.length}}"
+                        data-slick='{
+                            "fade": true,
+                            "arrows": true,
+                            "dots": true,
+                            "infinite": true,
+                            "slidesToShow": 1,
+                            "slidesToScroll": 1
+                        }'>
+                        {{#each product.images}}
+                            <figure class="productView-image filter-{{camelcase this.alt}}" 
+                                data-fancybox="images_mobile"
+                                href="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}" 
+                                data-image-gallery-main
+                                data-zoom-image="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}">
+                                <div class="productView-img-container">
+                                    <a href="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.brand_size}}">
+                                        {{> components/common/responsive-img
+                                            image=this
+                                            class="productView-image--default"
+                                            fallback_size=../theme_settings.brand_size
+                                            lazyload="disabled"
+                                            default_image=../theme_settings.default_image_product
+                                            otherAttributes="data-main-image"
+                                        }}
+                                    </a>
+                                </div>
+                            </figure>
+                        {{/each}}
+                        {{#if product.videos.list.length}}
+                            {{#each product.videos.list}}
+                                <div data-slick-position="{{add ../product.images.length @index}}">
+                                    <figure class="productView-image">
+                                        <div class="productView-img-container">
+                                            <a href="//www.youtube.com/embed/{{id}}">
+                                                <img class="lazyload" src="{{#if ../theme_settings.halo_homepage_layout_1}}{{cdn 'img/loading.svg'}}{{else}}{{cdn 'img/loading_2.svg'}}{{/if}}" data-src="//i.ytimg.com/vi/{{id}}/hqdefault.jpg" data-sizes="auto" alt="{{../product.title}}" title="{{../product.title}}">
+                                            </a>
+                                            <div class="productView-video">
+                                                <div data-youtube="{{id}}"></div>
+                                            </div>
+                                        </div>
+                                    </figure>
+                                </div>
+                            {{/each}}
+                        {{/if}}
+                    </div>
+                {{else}}
+                    <figure class="productView-image"
+                        data-image-gallery-main 
+                        data-zoom-image="{{cdn 'img/ProductDefault.gif'}}">
+                        <div class="productView-img-container productView-img-containerDefault">
+                            <a href="{{cdn 'img/ProductDefault.gif'}}">
+                                <img src="{{cdn 'img/ProductDefault.gif'}}" alt="{{product.title}}" title="{{product.title}}" data-sizes="auto" srcset="{{cdn 'img/ProductDefault.gif'}}" class="productView-image--default" data-main-image>
+                            </a>
+                        </div>
+                    </figure>
+                {{/if}}
+            </div>
+            <div class="productView-thumbnail-wrapper">
+                <div class="productView-for" data-slick='{
+                    "arrows": true,
+                    "dots": false,
+                    "infinite": false,
+                    "focusOnSelect": true,
+                    "vertical": true,
+                    "verticalSwiping": true,
+                    "slidesToShow": 4,
+                    "slidesToScroll": 1,
+                    "asNavFor": ".halo-productView .halo-productView-left .productView-nav",
+                    "nextArrow": "<svg class=&apos;slick-next slick-arrow&apos;><use xlink:href=&apos;#slick-arrow-next&apos;></use></svg>", 
+                    "prevArrow": "<svg class=&apos;slick-prev slick-arrow&apos;><use xlink:href=&apos;#slick-arrow-prev&apos;></use></svg>",
+                    "responsive": [
+                        {
+                            "breakpoint": 1600,
+                            "settings": {
+                                "slidesToShow": 4,
+                                "slidesToScroll": 1
+                            }
+                        },
+                        {
+                            "breakpoint": 991,
+                            "settings": {
+                                "slidesToShow": 4,
+                                "slidesToScroll": 1
+                            }
+                        }
+                    ]
+                }'>
+                    {{#each product.images}}
+                        <div class="productView-thumbnail filter-{{camelcase this.alt}}">
+                            <a
+                                class="productView-thumbnail-link"
+                                href="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}"
+                                data-image-gallery-item
+                                data-image-gallery-new-image-url="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}"
+                                data-image-gallery-new-image-srcset="{{getImageSrcset this use_default_sizes=true}}"
+                                data-image-gallery-zoom-image-url="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}"
+                            >
+                            {{> components/common/responsive-img
+                                image=this
+                                fallback_size=../theme_settings.productview_thumb_size
+                                lazyload="lazyload"
+                            }}
+                            </a>
+                        </div>
+                    {{/each}}
+                    {{#if product.videos.list.length}}
+                        {{#each product.videos.list}}
+                            <div>
+                                <div class="productView-thumbnail">
+                                    <a
+                                        class="productView-thumbnail-link productView-thumbnail-linkVideo"
+                                        href="//www.youtube.com/embed/{{id}}"
+                                        data-image-gallery-item
+                                    >
+                                        <span class="videoText">
+                                            <svg class="icon"><use xlink:href="#icon-video-product"></use></svg>
+                                            <span>{{lang 'products.videos.video'}}</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        {{/each}}
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="halo-productView-right">
+        {{> components/halothemes/product/halo-next-products}}
+        <div class="productView-wrapper-details">
+            <section class="productView-details product-data">
+                <div class="productView-product">
+                    <div class="productView-soldProduct__custom"><div class="row"><svg class="icon"><use xlink:href="#icon-fire"></use></svg><span class="text">Trending Bestseller</span></div></div>
+                    <h1 class="productView-title">{{product.title}}</h1>
+                    {{#each product.custom_fields}}
+                            {{#if name '===' 'Sub Title'}}
+                                <h2 class="productView-subtitle">{{ sanitize value }}</h2>
+                            {{/if}}
+                        {{/each}}
+                    
+                    <div class="productView-topInfo">
+                        {{#if product.brand}}
+                            <h2 class="productView-brand">
+                                <a href="{{product.brand.url}}">{{product.brand.name}}</span></a>
+                            </h2>
+                        {{/if}}
+
+                        {{#each product.custom_fields}}
+                            {{#if name '===' 'Author'}}
+                                <h2 class="productView-info-item product-view-info-item-author">
+                                    <span class="productView-info-value {{chop name}}"><a href="/search.php?search_query={{sanitize value}}">{{{ sanitize value}}}</a></span>
+                                </h2>
+                            {{/if}}
+                        {{/each}}
+
+                        <div class="productView-rating">
+                            {{#if settings.show_product_rating}}
+                                {{> components/products/ratings rating=product.rating}}
+                                <span class="productView-reviewLink review-link">
+                                    {{#if product.num_reviews '>' 0}}
+                                        <a href="{{product.url}}#product-reviews" class="reviewLink-pc">
+                                            <span>{{lang 'products.reviews.link_to_review' total=product.num_reviews}}</span>
+                                        </a>
+                                        <a href="{{product.url}}#tab-reviews" class="reviewLink-mb">
+                                            <span>{{lang 'products.reviews.link_to_review' total=product.num_reviews}}</span>
+                                        </a>
+                                    {{else}}
+                                        {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                                    {{/if}}
+                                </span>
+                            {{/if}}
+                            {{#if settings.show_product_reviews}}
+                                <span class="productView-reviewLink">
+                                    <a href="{{product.url}}{{#if is_ajax}}#write_review{{/if}}"
+                                       {{#unless is_ajax }}data-reveal-id="modal-review-form"{{/unless}}>
+                                       <span>{{lang 'products.reviews.new'}}</span>
+                                    </a>
+                                </span>
+                                {{> components/products/modals/writeReview}}
+                            {{/if}}
+                        </div>
+                    </div>
+                    {{!--{{#if theme_settings.productView_desShort}}
+                        <div class="productView-desShort">
+                            <span>{{{ellipsis product.description 160}}}</span>
+                        </div>
+                    {{/if}} --}}
+
+                    {{#if gql.data.site.product}}
+                        {{#each gql.data.site.product.metafields.edges}}
+                            {{#if node.key '===' 'Short description'}}
+                                <div class="productView-desShort">
+                                    {{ node.value }}
+                                </div>
+                            {{/if}}
+                        {{/each}}
+                    {{/if}}
+
+                    <div class="productView-info productView-info__custom">
+                        {{!--<div class="productView-info-item">
+                            <span class="productView-info-name sku-label">{{lang 'products.sku'}}</span>
+                            <span class="productView-info-value" data-product-sku>{{product.sku}}</span>
+                        </div>
+                        {{#if product.upc}}
+                            <div class="productView-info-item">
+                                <span class="productView-info-name upc-label">{{lang 'products.upc'}}</span>
+                                <span class="productView-info-value" data-product-upc>{{product.upc}}</span>
+                            </div>
+                        {{/if}}
+                        {{#if product.condition}}
+                            <div class="productView-info-item">
+                                <span class="productView-info-name">{{lang 'products.condition'}}</span>
+                                <span class="productView-info-value">{{product.condition}}</span>
+                            </div>
+                        {{/if}}
+                        
+                        {{#all product.weight theme_settings.show_product_weight}}
+                            <div class="productView-info-item">
+                                <span class="productView-info-name">{{lang 'products.weight'}}</span>
+                                <span class="productView-info-value" data-product-weight>{{product.weight}}</span>
+                            </div>
+                        {{/all}}
+                        {{#all product.width product.height product.depth theme_settings.show_product_dimensions}}
+                            <div class="productView-info-item">
+                                <span class="productView-info-name">{{lang 'products.width'}}</span>
+                                <span class="productView-info-value" data-product-width>
+                                    {{product.width}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                        ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                        ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </span>
+                            </div>
+                            <div class="productView-info-item">
+                                <span class="productView-info-name">{{lang 'products.height'}}</span>
+                                <span class="productView-info-value" data-product-height>
+                                    {{product.height}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                        ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                        ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </span>
+                            </div>
+                            <div class="productView-info-item">
+                                <span class="productView-info-name">{{lang 'products.depth'}}</span>
+                                <span class="productView-info-value" data-product-depth>
+                                    {{product.depth}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                        ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                        ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </span>
+                            </div>
+                        {{/all}}
+                        {{#if product.shipping}}
+                            {{#if product.shipping.calculated}}
+                                <div class="productView-info-item">
+                                    <span class="productView-info-name">{{lang 'products.shipping'}}</span>
+                                    <span class="productView-info-value">{{lang 'products.shipping_calculated'}}</span>
+                                </div>
+                            {{else}}
+                                {{#if product.shipping.price.value '===' 0}}
+                                    <div class="productView-info-item">
+                                        <span class="productView-info-name">{{lang 'products.shipping'}}</span>
+                                        <span class="productView-info-value">{{lang 'products.shipping_free'}}</span>
+                                    </div>
+                                {{else}}
+                                    <div class="productView-info-item">
+                                        <span class="productView-info-name">{{lang 'products.shipping'}}</span>
+                                        <span class="productView-info-value">{{lang 'products.shipping_fixed' amount=product.shipping.price.formatted}}</span>
+                                    </div>
+                                {{/if}}
+                            {{/if}}
+                        {{/if}}--}}
+                        {{#each product.custom_fields}}
+                            {{#if name '===' 'Format'}}
+                                <div class="productView-info-item product-view-info-item-format">
+                                    <span class="productView-info-value {{chop name}}">{{{ sanitize value}}}</span>
+                                </div>
+                            {{/if}}
+                            {{#if name '===' 'Publication Date'}}
+                                <div class="productView-info-item product-view-info-item-publication-date">
+                                    <span class="productView-info-value {{chop name}}">{{{ sanitize value}}}</span>
+                                </div>
+                            {{/if}}
+                        {{/each}}
+                        {{#each product.custom_fields}}
+                            {{#if name '===' 'Number of Pages'}}
+                                <div class="productView-info-item product-view-info-item-pages">
+                                    <span class="productView-info-value {{chop name}}">{{{ sanitize value}}} Pages</span>
+                                </div>
+                            {{/if}}
+                        {{/each}}
+                        {{!--{{#each product.custom_fields}}
+                            {{#startsWith '__' name}}
+                            {{else}}
+                                <div class="productView-info-item">
+                                    <span class="productView-info-name {{chop name}}">{{name}}:</span>
+                                    <span class="productView-info-value {{chop name}}">{{{ sanitize value}}}</span>
+                                </div>
+                            {{/startsWith}}
+                        {{/each}}
+                        {{#if settings.bulk_discount_enabled}}
+                            {{#if product.bulk_discount_rates.length}}
+                                {{> components/products/bulk-discount-rates bulk_discount_rates=product.bulk_discount_rates}}
+                            {{/if}}
+                        {{/if}}--}}
+                    </div>
+                    {{> components/halothemes/product/halo-product-countdown custom_fields=product.custom_fields id=product.id non_sale_price_with_tax=product.price.non_sale_price_with_tax non_sale_price_without_tax=product.price.non_sale_price_without_tax}}
+                </div>
+            </section>
+
+            <div class="halo-productView-right__inner halo-productView-right__custom halo-productView-right__custom-mobile">
+                <div class="productView-price">
+                    {{#or customer (unless settings.hide_price_from_guests)}}
+                        {{> components/products/price price=product.price}}
+                    {{else}}
+                        {{> components/common/login-for-pricing}}
+                    {{/or}}
+                    {{#if product.call_for_price}}
+                        <p><span>{{product.call_for_price}}</span></p>
+                    {{/if}}
+                </div>
+                {{{region name="product_below_price"}}}
+                
+                <!--Mobile-->
+               {{#if product.availability}}
+                {{#each product.custom_fields}}
+                    {{#if name '===' 'Supplier'}}
+                        {{#if value '===' 'Alliance Distribution Services'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+                        {{else if value '===' 'LSA'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 3-5 business days</span>
+                            </div>
+                        {{else if value '===' 'United Book Distributors'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+                        {{else if value '===' 'United Book Distributors Australia'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+                        {{else if value '===' 'Penguin Random House Distribution'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+                        {{else if value '===' 'Harpercollins Publishers'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+                        {{else if value '===' 'Harper Entertainment Distribution Services'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+            
+                        {{else if value '===' 'DC'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>In Stock: Ships in 1–2 business days</span>
+                            </div>
+                        {{else if value '===' 'Woodslane'}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>Ships in 5–7 business days</span>
+                            </div>
+                        {{else}}
+                            <div class="productView-info-item">
+                                <svg class="icon"><use href="#icon-box"></use></svg>
+                                <span>{{product.availability}}</span>
+                            </div>
+                        {{/if}}
+            
+                    {{/if}}
+                {{/each}}
+            {{/if}}
+                
+    
+                {{#if product.detail_messages}}
+                    <div class="productView-messages">
+                        {{product.detail_messages}}
+                    </div>
+                {{/if}}
+        
+                <form class="form" method="post" action="{{product.cart_url}}" enctype="multipart/form-data"
+                    data-cart-item-add>
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="product_id" value="{{product.id}}"/>
+                    {{#if product.cart_order_source}}
+                        <input type="hidden" name="cart_order_source" value="{{product.cart_order_source}}"/>
+                    {{/if}}
+                    {{!--<div data-product-option-change style="display:none;">
+                        {{#each product.options}}
+                            {{{dynamicComponent 'components/products/options'}}}
+                        {{/each}}
+                    </div>--}}
+                    {{#if theme_settings.halo_stock_level}}
+                        <div class="productView-optionsStock u-hiddenVisually">
+                            <span>{{lang 'products.stock_hurry_up'}}</span>
+                            <span data-stock-left></span>
+                        </div>
+                    {{else}}
+                        <div class="form-field form-field--stock{{#unless product.stock_level}} u-hiddenVisually{{/unless}}">
+                            <label class="form-label">
+                                {{lang 'products.current_stock'}}
+                                <span data-product-stock>{{product.stock_level}}</span>
+                            </label>
+                        </div>
+                    {{/if}}
+        
+                    {{#if product.can_purchase}}
+                        {{> components/products/add-to-cart}}
+                    {{/if}}
+                    {{#if product.out_of_stock}}
+                        <div class="productView-actions productView-actions-2">
+                            {{#if product.out_of_stock_message}}
+                                <div class="form-action form-action2">
+                                    <span class="form-action-text">{{product.out_of_stock_message}}</span>
+                                </div>
+                            {{else}}
+                                <div class="form-action form-action2">
+                                    <span class="form-action-text">{{lang products.sold_out}}</span>
+                                </div>
+                            {{/if}}
+                        </div>
+                    {{/if}}
+                </form>
+        
+                {{> components/halothemes/product/halo-notify-me-out-of-stock}}
+        
+                <div class="productView-wishlist">
+                    {{#if settings.show_wishlist}}
+                        {{> components/common/wishlist-dropdown}}
+                    {{/if}}
+                    {{#if theme_settings.show_halo_share}}
+                        {{> components/common/share url=product.url layout="product-view"}}
+                    {{/if}}
+                </div>
+            </div>
+            </div>
+
+            <section class="productView-details product-options">
+                {{!--<div class="productView-options halo-productOptions{{#unless theme_settings.halo_sticky_add_to_cart_mobile}} productView-options-2{{/unless}}{{#if product.options}} has-productOptions{{/if}}">
+                    {{#if product.release_date }}
+                        <p class="productView-releaseDate">{{product.release_date}}</p>
+                    {{/if}}
+                </div>--}}
+
+                {{!--<div class="productView-info-bottom">
+                    {{#if theme_settings.product_viewingProduct}}
+                        <div class="productView-ViewingProduct">
+                            <svg class="icon"><use xlink:href="#icon-eye"></use></svg>
+                            5 {{theme_settings.product_viewingProduct_text}}
+                        </div>
+                    {{/if}}
+                </div>--}}
+                {{> components/halothemes/product/halo-product-security-image}}
+                {{#if theme_settings.show_product_details_tabs}}
+                    <div class="productView-tab halo-description">
+                        {{> components/products/description-tabs}}
+                    </div>
+                {{/if}}
+            </section>
+        </div>
+
+        <div class="halo-productView-right__inner halo-productView-right__custom-mobile">
+            {{#or theme_settings.show_shipping_tab theme_settings.show_custom_tab}}
+                <div class="productView-tab halo-description productView-tab__custom">
+                    <div class="tab-contents">
+                        {{#if theme_settings.show_shipping_tab}}
+                            <div class="tab-content tab-shipping">
+                                <div class="toggle-title">
+                                    <a class="toggleLink" data-collapsible href="#tab-shipping-mobile">
+                                        <span class="text">{{lang 'products.shipping_tab'}}</span>
+                                        <span class="icon-plus">&nbsp;</span>
+                                    </a>
+                                </div>
+                                <div class="toggle-content tab-shipping-mobile"></div>
+                            </div>
+                        {{/if}}
+                        {{#if theme_settings.show_custom_tab}}
+                            <div class="tab-content tab-custom">
+                                <div class="toggle-title">
+                                    <a class="toggleLink" data-collapsible href="#tab-custom-mobile">
+                                        <span class="text">{{lang 'products.custom_tab'}}</span>
+                                        <span class="icon-plus">&nbsp;</span>
+                                    </a>
+                                </div>
+                                <div class="toggle-content tab-custom-mobile"></div>
+                            </div>
+                        {{/if}}
+                    </div>
+                </div>
+            {{/or}}
+    
+            <div class="itemProduct-options">
+                <div class="itemProduct-options-wrapper disable-srollbar">
+                    {{> components/halothemes/product/halo-product-ask-an-expert}}
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+    <div class="halo-productView-right__custom halo-productView-right__custom-desktop">
+        <div class="productView-price">
+            {{#or customer (unless settings.hide_price_from_guests)}}
+                {{> components/products/price price=product.price}}
+            {{else}}
+                {{> components/common/login-for-pricing}}
+            {{/or}}
+            {{#if product.call_for_price}}
+                <p><span>{{product.call_for_price}}</span></p>
+            {{/if}}
+        </div>
+        {{{region name="product_below_price"}}}
+        
+        <!--Desktop-->
+        {{#if product.availability}}
+    {{#each product.custom_fields}}
+        {{#if name '===' 'Supplier'}}
+            {{#if value '===' 'Alliance Distribution Services'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+            {{else if value '===' 'LSA'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 3-5 business days</span>
+                </div>
+            {{else if value '===' 'United Book Distributors'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+            {{else if value '===' 'United Book Distributors Australia'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+            {{else if value '===' 'Penguin Random House Distribution'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+            {{else if value '===' 'Harpercollins Publishers'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+            {{else if value '===' 'Harper Entertainment Distribution Services'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+
+            {{else if value '===' 'DC'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>In Stock: Ships in 1–2 business days</span>
+                </div>
+            {{else if value '===' 'Woodslane'}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>Ships in 5–7 business days</span>
+                </div>
+                
+            {{else}}
+                <div class="productView-info-item">
+                    <svg class="icon"><use href="#icon-box"></use></svg>
+                    <span>{{product.availability}}</span>
+                </div>
+            {{/if}}
+
+        {{/if}}
+    {{/each}}
+{{/if}}
+        
+
+        {{#if product.detail_messages}}
+            <div class="productView-messages">
+                {{product.detail_messages}}
+            </div>
+        {{/if}}
+
+        <form class="form" method="post" action="{{product.cart_url}}" enctype="multipart/form-data"
+            data-cart-item-add>
+            <input type="hidden" name="action" value="add">
+            <input type="hidden" name="product_id" value="{{product.id}}"/>
+            {{#if product.cart_order_source}}
+                <input type="hidden" name="cart_order_source" value="{{product.cart_order_source}}"/>
+            {{/if}}
+            {{!--<div data-product-option-change style="display:none;">
+                {{#each product.options}}
+                    {{{dynamicComponent 'components/products/options'}}}
+                {{/each}}
+            </div>--}}
+            {{#if theme_settings.halo_stock_level}}
+                <div class="productView-optionsStock u-hiddenVisually">
+                    <span>{{lang 'products.stock_hurry_up'}}</span>
+                    <span data-stock-left></span>
+                </div>
+            {{else}}
+                <div class="form-field form-field--stock{{#unless product.stock_level}} u-hiddenVisually{{/unless}}">
+                    <label class="form-label">
+                        {{lang 'products.current_stock'}}
+                        <span data-product-stock>{{product.stock_level}}</span>
+                    </label>
+                </div>
+            {{/if}}
+
+            {{#if product.can_purchase}}
+                {{> components/products/add-to-cart}}
+            {{/if}}
+            {{#if product.out_of_stock}}
+                <div class="productView-actions productView-actions-2">
+                    {{#if product.out_of_stock_message}}
+                        <div class="form-action form-action2">
+                            <span class="form-action-text">{{product.out_of_stock_message}}</span>
+                        </div>
+                    {{else}}
+                        <div class="form-action form-action2">
+                            <span class="form-action-text">{{lang products.sold_out}}</span>
+                        </div>
+                    {{/if}}
+                </div>
+            {{/if}}
+        </form>
+
+        {{> components/halothemes/product/halo-notify-me-out-of-stock}}
+
+        <div class="productView-wishlist">
+            {{#if settings.show_wishlist}}
+                {{> components/common/wishlist-dropdown}}
+            {{/if}}
+            {{#if theme_settings.show_halo_share}}
+                {{> components/common/share url=product.url layout="product-view"}}
+            {{/if}}
+        </div>
+
+        {{#or theme_settings.show_shipping_tab theme_settings.show_custom_tab}}
+                <div class="productView-tab halo-description productView-tab__custom">
+                    <div class="tabs-contents">
+                        {{#if theme_settings.show_shipping_tab}}
+                            <div class="tab-content tab-shipping">
+                                <div class="toggle-title">
+                                    <a class="toggleLink" data-collapsible href="#tab-shipping-desktop">
+                                        <span class="text">{{lang 'products.shipping_tab'}}</span>
+                                        <span class="icon-plus">&nbsp;</span>
+                                    </a>
+                                </div>
+                                <div class="toggle-content" id="tab-shipping-desktop"></div>
+                            </div>
+                        {{/if}}
+                        {{#if theme_settings.show_custom_tab}}
+                            <div class="tab-content tab-custom">
+                                <div class="toggle-title">
+                                    <a class="toggleLink" data-collapsible href="#tab-custom-desktop">
+                                        <span class="text">{{lang 'products.custom_tab'}}</span>
+                                        <span class="icon-plus">&nbsp;</span>
+                                    </a>
+                                </div>
+                                <div class="toggle-content" id="tab-custom-desktop"></div>
+                            </div>
+                        {{/if}}
+                    </div>
+                </div>
+            {{/or}}
+
+        <div class="itemProduct-options">
+            <div class="itemProduct-options-wrapper disable-srollbar">
+                {{> components/halothemes/product/halo-product-ask-an-expert}}
+            </div>
+        </div>
+    </div>
+    {{#if theme_settings.halo_sticky_add_to_cart}}
+        {{> components/halothemes/product/halo-sticky-add-to-cart}}
+    {{/if}}
+</div>
